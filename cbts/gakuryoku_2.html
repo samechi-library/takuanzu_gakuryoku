@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>【第2回】たくあんず学力テスト (Ver. 2.0.0) - CBT試験システム</title>
+  <title>【第2回】たくあんず学力テスト (Ver. 2.0.0) - Web試験システム</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & Noto Sans JP -->
@@ -1113,15 +1113,15 @@
         uid: 'q_28', subject: 'rika', electiveBranch: null, ansNums: [28], points: 1, type: 'single',
         sectionTitle: '【共通問題】問1 身近な科学・一般教養（各1点）',
         instruction: '次の問題を解け。',
-        questionText: '(2) 100V の家庭用コンセントに「消費電力 1,200W」のドライヤーをつないで動かしたとき、回路に流れる電流は何 A（アンペア）か。',
+        questionText: '(2) 電流の大きさを表す単位として正しいものはどれか。',
         options: [
-          { key: 'ア', label: '1.2 A' },
-          { key: 'イ', label: '12 A' },
-          { key: 'ウ', label: '120 A' },
-          { key: 'エ', label: '1,200 A' }
+          { key: 'ア', label: 'V' },
+          { key: 'イ', label: 'B' },
+          { key: 'ウ', label: 'A' },
+          { key: 'エ', label: 'W' }
         ],
-        correct: ['イ'],
-        explanation: '電力(W) ＝ 電圧(V) × 電流(A) の関係より、電流 ＝ 1,200W ÷ 100V ＝ 12A です（ブレーカー容量を考える際にも役立つ実用知識です）。'
+        correct: ['ウ'],
+        explanation: '電流の大きさを表す単位は「A（アンペア）」です。'
       },
       {
         uid: 'q_29', subject: 'rika', electiveBranch: null, ansNums: [29], points: 1, type: 'single',
@@ -1155,7 +1155,7 @@
         uid: 'q_31', subject: 'rika', electiveBranch: null, ansNums: [31], points: 1, type: 'single',
         sectionTitle: '【共通問題】問1 身近な科学・一般教養（各1点）',
         instruction: '次の問題を解け。',
-        questionText: '(5) 気圧配置において、北半球の「高気圧」の中心付近での風の吹き方として正しいものを選べ。',
+        questionText: '(5) 台風の風の吹き方として正しいものを選べ。',
         options: [
           { key: 'ア', label: '反時計回りに中心に向かって吹き込む' },
           { key: 'イ', label: '時計回りに中心から外へ吹き出す' },
@@ -1163,7 +1163,7 @@
           { key: 'エ', label: '反時計回りに中心から外へ吹き出す' }
         ],
         correct: ['イ'],
-        explanation: '北半球では高気圧から「時計回りに外へ吹き出し」、低気圧へは「反時計回りに吹き込み」ます。'
+        explanation: '地球の自転によって生まれる「コリオリの力（転向力）」の影響で、風が進行方向に対して右側に曲がりながら台風の中心へ吹き込むため、北半球の台風は左回り（反時計回り）になります。'
       },
       {
         uid: 'q_32', subject: 'rika', electiveBranch: null, ansNums: [32], points: 1, type: 'single',
@@ -1225,7 +1225,7 @@
         uid: 'q_36', subject: 'rika', electiveBranch: null, ansNums: [36], points: 1, type: 'single',
         sectionTitle: '【共通問題】問1 身近な科学・一般教養（各1点）',
         instruction: '次の問題を解け。',
-        questionText: '(10) 太陽系にある惑星のうち、地球のすぐ外側を公転しており、探査機による調査も盛んな「赤い惑星」はどれか。',
+        questionText: '(10) 太陽系にある惑星のうち、地球のすぐ外側を公転しており、探査機による調査も盛んな惑星はどれか。',
         options: [
           { key: 'ア', label: '水星' },
           { key: 'イ', label: '金星' },
@@ -1368,12 +1368,12 @@
         instruction: '次の問題を解け。',
         questionText: '(4) 発電所から家庭や工場へ電気を送る際、送電線で失われる電力（送電ロス）を小さくするために行われている工夫はどれか。',
         options: [
-          { key: 'ア', label: '変圧器を使って「高い電圧」にしてから送電する' },
+          { key: 'ア', label: '送電線に流れる電流をできるだけ大きくする' },
           { key: 'イ', label: '変圧器を使って「低い電圧」にしてから送電する' },
-          { key: 'ウ', label: '送電線に流れる電流をできるだけ大きくする' },
+          { key: 'ウ', label: '変圧器を使って「高い電圧」にしてから送電する' },
           { key: 'エ', label: '直流電流ではなく電池の化学エネルギーで送る' }
         ],
-        correct: ['ア'],
+        correct: ['ウ'],
         explanation: '同じ電力を送る場合、電圧を10倍にすると電流は1/10になり、送電線での発熱ロス（I²R）を1/100に減らせるため、超高圧で送電しています。'
       },
       {
@@ -1382,12 +1382,12 @@
         instruction: '次の問題を解け。',
         questionText: '(5) IHクッキングヒーターやワイヤレス充電にも応用されている、コイルの周囲の磁界を変化させることで電流を生み出す現象を何というか。',
         options: [
-          { key: 'ア', label: '電磁誘導' },
-          { key: 'イ', label: '静電気放電' },
-          { key: 'ウ', label: '光の全反射' },
-          { key: 'エ', label: '熱膨張' }
+          { key: 'ア', label: '滞留電気放電式加熱' },
+          { key: 'イ', label: '静電気放電式加熱' },
+          { key: 'ウ', label: '光ファイバー式誘導電流' },
+          { key: 'エ', label: '電磁誘導' }
         ],
-        correct: ['ア'],
+        correct: ['エ'],
         explanation: '磁界の変化によってコイルに誘導起電力（誘導電流）が生じる現象を「電磁誘導」といいます。'
       },
 
@@ -1594,12 +1594,12 @@
         instruction: '次の問題を解け。',
         questionText: '(4) 1929年の世界恐慌に際し、アメリカ大統領フランクリン・ローズヴェルトが公共事業による雇用創出を目指して実施した経済政策はどれか。',
         options: [
-          { key: 'ア', label: 'ニューディール政策' },
+          { key: 'ア', label: 'ブロック経済' },
           { key: 'イ', label: 'ネップ（新経済政策）' },
-          { key: 'ウ', label: 'ペレストロイカ' },
+          { key: 'ウ', label: 'ニューディール政策' },
           { key: 'エ', label: 'マーシャル・プラン' }
         ],
-        correct: ['ア'],
+        correct: ['ウ'],
         explanation: 'ダム建設（TVA）などの大規模公共事業によって失業者を雇用し購買力を回復させた「ニューディール政策」です。'
       },
       {
@@ -1608,12 +1608,12 @@
         instruction: '次の問題を解け。',
         questionText: '(5) 1989年11月に東西冷戦の象徴であった「ベルリンの壁」が崩壊した翌年（1990年）に実現した歴史的出来事はどれか。',
         options: [
-          { key: 'ア', label: '東西ドイツの再統一' },
-          { key: 'イ', label: 'キューバ危機の発生' },
-          { key: 'ウ', label: '国際連盟の設立' },
+          { key: 'ア', label: 'キューバ危機の発生' },
+          { key: 'イ', label: '国際連盟の設立' },
+          { key: 'ウ', label: '東西ドイツの再統一' },
           { key: 'エ', label: '第一次世界大戦の終結' }
         ],
-        correct: ['ア'],
+        correct: ['ウ'],
         explanation: '1989年のベルリンの壁崩壊を経て、1990年10月に東西ドイツ統一が実現しました。'
       },
       // 社会・日本史 問2 (各2点)
@@ -1623,12 +1623,12 @@
         instruction: '次の問題を解け。',
         questionText: '(1) 743年に聖武天皇が発布し、新しく開墾した土地の永久私有を認めたことで、その後の「荘園」拡大のきっかけとなった法令はどれか。',
         options: [
-          { key: 'ア', label: '墾田永年私財法' },
+          { key: 'ア', label: '班田収授法' },
           { key: 'イ', label: '三世一身の法' },
-          { key: 'ウ', label: '班田収授法' },
+          { key: 'ウ', label: '墾田永年私財法' },
           { key: 'エ', label: '楽市・楽座令' }
         ],
-        correct: ['ア'],
+        correct: ['ウ'],
         explanation: '開墾意欲を高めるために743年に出された「墾田永年私財法」により、貴族や寺社による私有地（荘園）が広がりました。'
       },
       {
@@ -1651,12 +1651,12 @@
         instruction: '次の問題を解け。',
         questionText: '(3) 1575年の長篠の戦いにおいて、織田信長・徳川家康の連合軍が大量の鉄砲と馬防柵を用いて破った戦国大名は誰か。',
         options: [
-          { key: 'ア', label: '武田勝頼' },
-          { key: 'イ', label: '今川義元' },
+          { key: 'ア', label: '今川義元' },
+          { key: 'イ', label: '武田勝頼' },
           { key: 'ウ', label: '上杉謙信' },
           { key: 'エ', label: '毛利輝元' }
         ],
-        correct: ['ア'],
+        correct: ['イ'],
         explanation: '武田信玄の後を継いだ「武田勝頼」率いる騎馬隊を、織田・徳川連合軍が鉄砲隊の連携によって破りました。'
       },
       {
