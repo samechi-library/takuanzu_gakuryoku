@@ -150,7 +150,7 @@
         subjects: '国語・数学・理科・社会・英語',
         questionCount: '全67問（解答番号『1』〜『68』）',
         fileUrl: 'cbts/gakuryoku_2.html',
-        releaseDate: '----年--月--日',
+        releaseDate: '2026年12月8日',
         status: 'coming_soon', // 'available' | 'coming_soon'
         description: '第2回学力テスト。第1回よりも問題の難易度は難しくなっていますが、「こんなのあったな〜」と過去の学びを思い出しながら解ける一般教養・応用問題を出題。'
       },
@@ -263,7 +263,7 @@
                 : `<button type="button" onclick="navigateToExam(${item.round})" aria-disabled="true"
                     class="w-full bg-slate-200 hover:bg-slate-300 text-slate-600 font-bold text-sm py-3 px-4 rounded-lg transition flex items-center justify-center gap-2 cursor-not-allowed">
                     <i class="fa-solid fa-lock text-xs"></i>
-                    <span>準備中（遷移不可）</span>
+                    <span>準備中</span>
                   </button>`
               }
             </div>
@@ -308,7 +308,7 @@
 
     function openUnavailableModal(title, fileUrl) {
       document.getElementById('modal-unavailable-text').innerHTML =
-        `<strong>${title}</strong>（<code class="bg-slate-100 px-1.5 py-0.5 rounded border text-xs font-mono">${fileUrl}</code>）は現在<strong>【準備中】</strong>のため、受験画面へ遷移できません。公開までお待ちください。`;
+        `<strong>${title}</strong>は現在<strong>準備中</strong>のため、受験画面へ遷移できません。公開までお待ちください。`;
       document.getElementById('modal-unavailable').classList.remove('hidden');
     }
 

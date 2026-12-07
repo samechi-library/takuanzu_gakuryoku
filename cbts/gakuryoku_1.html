@@ -93,7 +93,7 @@
         <i class="fa-solid fa-arrow-left"></i>
         <span>TOP画面へ戻る</span>
       </a>
-      <span class="text-xs text-slate-400 font-mono">FILE: cbts/gakuryoku_1.html</span>
+      <span class="text-xs text-slate-400 font-mono"></span>
     </div>
     <div class="w-full max-w-3xl bg-white rounded-xl shadow-lg border border-slate-200 overflow-hidden">
       <!-- Top Official Banner -->
@@ -101,7 +101,7 @@
         <div>
           <div class="flex items-center gap-2 text-blue-200 text-xs font-semibold tracking-wider uppercase mb-1">
             <i class="fa-solid fa-desktop"></i>
-            <span>Computer Based Testing System</span>
+            <span>Web Testing System</span>
           </div>
           <h1 class="text-xl sm:text-2xl font-bold tracking-tight">【第1回】たくあんず学力テスト</h1>
         </div>
@@ -811,11 +811,11 @@
         questionText: '(1) 入学式は<u class="exam-underline">カンガイ</u>深い',
         options: [
           { key: 'ア', label: '灌漑' },
-          { key: 'イ', label: '感慨' },
-          { key: 'ウ', label: '潅漑' },
+          { key: 'イ', label: '関概' },
+          { key: 'ウ', label: '感慨' },
           { key: 'エ', label: '感凱' }
         ],
-        correct: ['イ'],
+        correct: ['ウ'],
         explanation: '心に深く感じてしみじみ思うことは「感慨（かんがい）」と書きます。「灌漑」は田畑に水を引くことです。'
       },
       {
@@ -825,11 +825,11 @@
         questionText: '(2) 新しい事業を<u class="exam-underline">ソウゾウ</u>する。',
         options: [
           { key: 'ア', label: '想像' },
-          { key: 'イ', label: '創造' },
+          { key: 'イ', label: '相像' },
           { key: 'ウ', label: '造像' },
-          { key: 'エ', label: '相像' }
+          { key: 'エ', label: '創造' }
         ],
-        correct: ['イ'],
+        correct: ['エ'],
         explanation: '新しいものを初めて作り出すことは「創造（そうぞう）」です。'
       },
       {
@@ -852,7 +852,7 @@
         instruction: '次の下線部のカタカナを漢字として適当なものを選べ。',
         questionText: '(4) 権限を<u class="exam-underline">コウシ</u>する。',
         options: [
-          { key: 'ア', label: '講師' },
+          { key: 'ア', label: '公私' },
           { key: 'イ', label: '行使' },
           { key: 'ウ', label: '公使' },
           { key: 'エ', label: '校誌' }
@@ -866,12 +866,12 @@
         instruction: '次の下線部のカタカナを漢字として適当なものを選べ。',
         questionText: '(5) 期待に<u class="exam-underline">コタ</u>える活躍を見せる。',
         options: [
-          { key: 'ア', label: '答える' },
-          { key: 'イ', label: '応える' },
-          { key: 'ウ', label: '堪える' },
-          { key: 'エ', label: '迎える' }
+          { key: 'ア', label: '応える' },
+          { key: 'イ', label: '答える' },
+          { key: 'ウ', label: '応る' },
+          { key: 'エ', label: '答たえる' }
         ],
-        correct: ['イ'],
+        correct: ['ア'],
         explanation: '期待や要望などを受け止めて行動する場合は「応える」を用います。'
       },
       {
@@ -964,15 +964,15 @@
         sectionTitle: '問3 古文読解（各2点）',
         instruction: '次の文章を読み、問いに答えよ。',
         leadText: KOKUGO_LEAD_TEXT,
-        questionText: '(2) 『籠』の読み方を選べ。',
+        questionText: '(2) 『翁』の読み方を選べ。',
         options: [
-          { key: 'ア', label: 'ろう' },
-          { key: 'イ', label: 'かご' },
-          { key: 'ウ', label: 'ひつぎ' },
+          { key: 'ア', label: 'おじ' },
+          { key: 'イ', label: 'おきな' },
+          { key: 'ウ', label: '義父' },
           { key: 'エ', label: 'ひご' }
         ],
         correct: ['イ'],
-        explanation: '竹などで編んだ入れ物である『籠』は「かご」と読みます。'
+        explanation: '古語の「おきな（翁）」は「おじいさん」「老人」という意味です。'
       },
       {
         uid: 'q_13', subject: 'kokugo', ansNums: [13], points: 2, type: 'single',
@@ -984,7 +984,7 @@
           { key: 'ア', label: '竹取昔話' },
           { key: 'イ', label: '超かぐや姫' },
           { key: 'ウ', label: '竹取物語' },
-          { key: 'エ', label: 'カグヤ大戦' }
+          { key: 'エ', label: 'かぐや姫' }
         ],
         correct: ['ウ'],
         explanation: '日本最古の物語文学とされる『竹取物語（たけとりものがたり）』の冒頭部分です。'
@@ -996,12 +996,12 @@
         leadText: KOKUGO_LEAD_TEXT,
         questionText: '(4) 「いとうつくしうてゐたり」の訳として適当なものを選べ。',
         options: [
-          { key: 'ア', label: 'たいそうかわいらしい様子で坐(すわ)っている' },
+          { key: 'ア', label: 'たいそう美しい様子で坐っている' },
           { key: 'イ', label: 'たいそうかわいらしい様子で寝ている' },
-          { key: 'ウ', label: 'たいそう美しい様子で坐っている' },
+          { key: 'ウ', label: 'たいそうかわいらしい様子で坐(すわ)っている' },
           { key: 'エ', label: 'たいそう美しい様子で寝ている' }
         ],
-        correct: ['ア'],
+        correct: ['ウ'],
         explanation: '古語の「うつくし」は「かわいらしい」、「ゐる（居る）」は「座っている」を意味します。'
       },
       {
@@ -1025,7 +1025,7 @@
         uid: 'q_16', subject: 'sugaku', ansNums: [16], points: 1, type: 'single',
         sectionTitle: '問1 小問集合（各1点）',
         instruction: '次の問題を解け。',
-        questionText: '(1) 正三角形の1つの内角として適当なものを選べ。',
+        questionText: '(1) 正三角形の1つの内角の角度として適当なものを選べ。',
         options: [
           { key: 'ア', label: '25' },
           { key: 'イ', label: '30' },
@@ -1043,11 +1043,11 @@
         options: [
           { key: 'ア', label: '(上底+下底)×高さ÷2' },
           { key: 'イ', label: '縦×横÷2' },
-          { key: 'ウ', label: '底辺×2×高さ' },
+          { key: 'ウ', label: '底辺×2×上辺' },
           { key: 'エ', label: '底辺×高さ÷2' }
         ],
         correct: ['エ'],
-        explanation: '三角形の面積は「底辺 × 高さ ÷ 2」で求めます。（問題用紙の誤植「底辺×高さ+2」は「底辺×高さ÷2」として正答判定しています）'
+        explanation: '三角形の面積は「底辺 × 高さ ÷ 2」で求めます。'
       },
       {
         uid: 'q_18', subject: 'sugaku', ansNums: [18], points: 1, type: 'single',
@@ -1114,10 +1114,10 @@
           { key: 'ア', label: '数の単位で『兆』の次に大きい単位は『京』である。' },
           { key: 'イ', label: '10進数『2』を二進数に変換すると『10』になる。' },
           { key: 'ウ', label: '『1000』は『10の3乗』である。' },
-          { key: 'エ', label: '2の0乗は『0』である。' }
+          { key: 'エ', label: '新聞紙を38回折ると月に届く' }
         ],
         correct: ['エ'],
-        explanation: '0以外の数の0乗はすべて「1」になるため、2の0乗は「1」です。したがってエが誤りです。'
+        explanation: ' 紙の厚さは折るたびに2倍になります。現実にはそこまで折れませんが、計算上は42回で約44万kmに達します。'
       },
       {
         uid: 'q_23_24', subject: 'sugaku', ansNums: [23, 24], points: 2, type: 'multi2',
@@ -1151,7 +1151,7 @@
         uid: 'q_26', subject: 'sugaku', ansNums: [26], points: 5, type: 'single',
         sectionTitle: '問3 文章題（5点）',
         instruction: '次の問題を解け。',
-        questionText: '(1) にこは自動車を運転して、家から片道100km はなれたところにある遊園地に遊びに行きました。自動車に乗っていた時間は、行きと帰りをあわせて3時間でした。自動車は時速約何km で走ったか選べ。（※小数第2位を四捨五入）',
+        questionText: '(1) にこは特定小型原動機付自転車を運転して、家から片道100km はなれたところにある遊園地に遊びに行きました。自動車に乗っていた時間は、行きと帰りをあわせて3時間でした。（信号機等は考慮しない）自動車は時速約何km で走ったか選べ。（※小数第2位を四捨五入）',
         options: [
           { key: 'ア', label: '25.3' },
           { key: 'イ', label: '66.7' },
@@ -1186,7 +1186,7 @@
           { key: 'ア', label: '上方置換法' },
           { key: 'イ', label: '下方置換法' },
           { key: 'ウ', label: '水上置換法' },
-          { key: 'エ', label: '選択肢にない' }
+          { key: 'エ', label: '気合いでどうにかする' }
         ],
         correct: ['ア'],
         explanation: '水に溶けやすく空気より密度が小さい（軽い）気体は「上方置換法」で集めます。'
@@ -1265,7 +1265,7 @@
         uid: 'q_34', subject: 'rika', electiveBranch: null, ansNums: [34], points: 1, type: 'single',
         sectionTitle: '【共通問題】問1（各1点）',
         instruction: '次の問題を解け。',
-        questionText: '(8) 原子番号1番から20番までの元素のうち、原子番号が12番の元素はどれか。適当なものを選べ。',
+        questionText: '(8) 原子番号1番から20番までの元素のうち、原子番号が12番で空気中で加熱すると強い光と熱を出して激しく燃焼する元素はどれか。適当なものを選べ。',
         options: [
           { key: 'ア', label: 'マグネシウム' },
           { key: 'イ', label: '炭素' },
@@ -1349,15 +1349,15 @@
         uid: 'q_40_bio', subject: 'rika', electiveBranch: 'bio', ansNums: [40], points: 2, type: 'single',
         sectionTitle: '【分野選択（生物）】問2（各2点）',
         instruction: '次の問題を解け。',
-        questionText: '(3) 血糖値が上昇したとき、膵臓のランゲルハンス島B細胞から分泌され、血糖値を下げる働きをするホルモンとして適当なものを選べ。',
+        questionText: '(3) 植物の体内の水分が、主に葉の気孔から気体（水蒸気）となって空気中に出ていく現象を何というか。適当なものを選べ。',
         options: [
-          { key: 'ア', label: 'アドレナリン' },
-          { key: 'イ', label: 'グルカゴン' },
-          { key: 'ウ', label: 'インスリン' },
-          { key: 'エ', label: 'チロキシン' }
+          { key: 'ア', label: '呼吸' },
+          { key: 'イ', label: '光合成' },
+          { key: 'ウ', label: '蒸散' },
+          { key: 'エ', label: '発酵' }
         ],
         correct: ['ウ'],
-        explanation: '血糖値を下げる働きをもつ唯一のホルモンは膵臓から分泌される「インスリン」です。'
+        explanation: '植物の体内の水分が、主に葉の気孔から気体（水蒸気）となって空気中に出ていく現象を「蒸散」といいます。'
       },
       {
         uid: 'q_41_bio', subject: 'rika', electiveBranch: 'bio', ansNums: [41], points: 2, type: 'single',
@@ -1472,7 +1472,7 @@
           { key: 'エ', label: '選択肢にない' }
         ],
         correct: ['ウ'],
-        explanation: '日本初の女性内閣総理大臣は「高市早苗」です。（イは漢字誤植のダミー選択肢です）'
+        explanation: '日本初の女性内閣総理大臣は「高市早苗」です。（イは漢字が違う選択肢です）'
       },
       {
         uid: 'q_44', subject: 'shakai', electiveBranch: null, ansNums: [44], points: 1, type: 'single',
@@ -1492,15 +1492,15 @@
         uid: 'q_45', subject: 'shakai', electiveBranch: null, ansNums: [45], points: 1, type: 'single',
         sectionTitle: '【共通問題】問1（各1点）',
         instruction: '次の問題を解け。',
-        questionText: '(3) 2025年に開催される、人工島「夢洲(ゆめしま)」を会場とした国際博覧会はどこで行われたか。適当なものを選べ。',
+        questionText: '(3) 2026年8月15~16日に開催された「コミックマーケット」はどこで開催されたか。適当なものを選べ。',
         options: [
-          { key: 'ア', label: '愛知' },
-          { key: 'イ', label: '大阪・関西' },
-          { key: 'ウ', label: '東京' },
-          { key: 'エ', label: '福岡' }
+          { key: 'ア', label: '国技館' },
+          { key: 'イ', label: '東京ビックサイト' },
+          { key: 'ウ', label: '豊洲PIT' },
+          { key: 'エ', label: '東京ドーム' }
         ],
         correct: ['イ'],
-        explanation: '2025年国際博覧会（大阪・関西万博）は大阪市此花区の人工島「夢洲」を会場として開催されました。'
+        explanation: '2026年8月15~16日に開催された「コミックマーケット」は東京ビックサイトで開催されました。'
       },
       {
         uid: 'q_46', subject: 'shakai', electiveBranch: null, ansNums: [46], points: 1, type: 'single',
@@ -1576,7 +1576,7 @@
         uid: 'q_51', subject: 'shakai', electiveBranch: null, ansNums: [51], points: 1, type: 'single',
         sectionTitle: '【共通問題】問1（各1点）',
         instruction: '次の問題を解け。',
-        questionText: '(9) 現在のアメリカの大統領の2代前の大統領は誰か。適当なものを選べ。',
+        questionText: '(9) 2026年4月時点のアメリカ大統領の2代前の大統領は誰か。適当なものを選べ。',
         options: [
           { key: 'ア', label: 'ブッシュ(大統領)' },
           { key: 'イ', label: 'ケネディ(大統領)' },
@@ -1620,7 +1620,7 @@
         instruction: '次の問題を解け。',
         questionText: '(1) 古代エジプトで、王(ファラオ)の墓として作られた巨大な石造りの建造物を何というか。適当なものを選べ。',
         options: [
-          { key: 'ア', label: '王の墓' },
+          { key: 'ア', label: 'ピラミット' },
           { key: 'イ', label: 'パルテノン神殿' },
           { key: 'ウ', label: 'ピラミッド' },
           { key: 'エ', label: '万里の長城' }
@@ -1736,10 +1736,10 @@
           { key: 'ア', label: '足利尊氏' },
           { key: 'イ', label: '足利義政' },
           { key: 'ウ', label: '足利義満' },
-          { key: 'エ', label: '足利義昭' }
+          { key: 'エ', label: '足利義光' }
         ],
         correct: ['ウ'],
-        explanation: '南北朝の合一を果たし、花の御所や鹿苑寺金閣を建てた室町幕府3代将軍は「足利義満」です。'
+        explanation: '南北朝の合一を果たし、花の御所や鹿苑寺（ろくおんじ）金閣を建てた室町幕府3代将軍は「足利義満」です。'
       },
       {
         uid: 'q_58_japan', subject: 'shakai', electiveBranch: 'japan', ansNums: [58], points: 2, type: 'single',
@@ -1834,49 +1834,49 @@
       },
       {
         uid: 'q_64', subject: 'eigo', ansNums: [64], points: 2, type: 'single',
-        sectionTitle: '問2 英単語の意味（各2点）',
+        sectionTitle: '問2 英単語（名称）の意味（各2点）',
         instruction: '次の単語の意味として適当なものを選べ。',
-        questionText: '(1) apple',
+        questionText: '(1) poor',
         options: [
-          { key: 'ア', label: 'みかん' },
-          { key: 'イ', label: 'ぶどう' },
-          { key: 'ウ', label: 'りんご' },
-          { key: 'エ', label: 'いちご' }
+          { key: 'ア', label: 'うんち' },
+          { key: 'イ', label: '寂しい' },
+          { key: 'ウ', label: '貧しい' },
+          { key: 'エ', label: '嬉しい' }
         ],
         correct: ['ウ'],
-        explanation: 'apple は「りんご」を意味する基本英単語です。'
+        explanation: 'poor は「貧しい」を意味します。'
       },
       {
         uid: 'q_65', subject: 'eigo', ansNums: [65], points: 2, type: 'single',
-        sectionTitle: '問2 英単語の意味（各2点）',
-        instruction: '次の単語の意味として適当なものを選べ。',
-        questionText: '(2) pencil',
+        sectionTitle: '問2 英単語（名称）の意味（各2点）',
+        instruction: '次の役職名の意味として適当なものを選べ。',
+        questionText: '(2) Chief Executive Officer',
         options: [
-          { key: 'ア', label: '消しゴム' },
-          { key: 'イ', label: '鉛筆' },
-          { key: 'ウ', label: '筆箱' },
-          { key: 'エ', label: '定規' }
+          { key: 'ア', label: '専属清掃作業員' },
+          { key: 'イ', label: '最高執行責任者' },
+          { key: 'ウ', label: '最優秀社員' },
+          { key: 'エ', label: '最高経営責任者' }
         ],
-        correct: ['イ'],
-        explanation: 'pencil は「鉛筆」を意味します（消しゴムは eraser、定規は ruler）。'
+        correct: ['エ'],
+        explanation: 'Chief Executive Officer は「最高経営責任者」を意味します。'
       },
       {
         uid: 'q_66', subject: 'eigo', ansNums: [66], points: 2, type: 'single',
-        sectionTitle: '問2 英単語の意味（各2点）',
+        sectionTitle: '問2 英単語（名称）の意味（各2点）',
         instruction: '次の単語の意味として適当なものを選べ。',
-        questionText: '(3) early',
+        questionText: '(3) problem',
         options: [
-          { key: 'ア', label: '遅い' },
-          { key: 'イ', label: '速い' },
-          { key: 'ウ', label: '早く(早くに)' },
-          { key: 'エ', label: 'ゆっくり' }
+          { key: 'ア', label: '関係' },
+          { key: 'イ', label: 'プログラム' },
+          { key: 'ウ', label: '問題' },
+          { key: 'エ', label: '困難' }
         ],
         correct: ['ウ'],
-        explanation: 'early は時間・時期が「早い、早く（早くに）」を意味します（速度が速いは fast）。'
+        explanation: 'problem は「問題」を意味します。'
       },
       {
         uid: 'q_67', subject: 'eigo', ansNums: [67], points: 2, type: 'single',
-        sectionTitle: '問2 英単語の意味（各2点）',
+        sectionTitle: '問2 英単語（名称）の意味（各2点）',
         instruction: '次の単語の意味として適当なものを選べ。',
         questionText: '(4) under',
         options: [
@@ -1890,7 +1890,7 @@
       },
       {
         uid: 'q_68', subject: 'eigo', ansNums: [68], points: 2, type: 'single',
-        sectionTitle: '問2 英単語の意味（各2点）',
+        sectionTitle: '問2 英単語（名称）の意味（各2点）',
         instruction: '次の単語の意味として適当なものを選べ。',
         questionText: '(5) artificial',
         options: [
