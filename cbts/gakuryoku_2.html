@@ -1,0 +1,3095 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>【第2回】たくあんず学力テスト (Ver. 2.0.0) - CBT試験システム</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      background-color: #f1f5f9;
+      color: #1e293b;
+      user-select: none;
+    }
+    .selectable-text {
+      user-select: text;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+    u.exam-underline {
+      text-decoration: none;
+      border-bottom: 2px solid #1e293b;
+      padding-bottom: 1px;
+      font-weight: 600;
+    }
+    .ans-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', monospace;
+      font-weight: 700;
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      border: 1.5px solid #3b82f6;
+      border-radius: 4px;
+      padding: 0.1rem 0.45rem;
+      font-size: 0.875rem;
+    }
+    .tutorial-highlight {
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.45);
+      border-color: #f59e0b !important;
+      transition: all 0.25s ease;
+    }
+    body.font-large .q-text-dynamic {
+      font-size: 1.25rem !important;
+      line-height: 1.9 !important;
+    }
+    body.font-large .opt-text-dynamic {
+      font-size: 1.125rem !important;
+    }
+    body.font-xlarge .q-text-dynamic {
+      font-size: 1.45rem !important;
+      line-height: 2.0 !important;
+    }
+    body.font-xlarge .opt-text-dynamic {
+      font-size: 1.3rem !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ===================================================================== -->
+  <!-- 1. START SCREEN (受付・試験設定画面)                                  -->
+  <!-- ===================================================================== -->
+  <div id="screen-start" class="flex-1 flex flex-col items-center justify-center p-4 sm:p-6">
+    <div class="w-full max-w-3xl mb-3 flex items-center justify-between">
+      <a href="../index.html"
+        class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-600 hover:text-[#0f3a6d] bg-white hover:bg-blue-50 border border-slate-200 px-3.5 py-2 rounded-lg shadow-2xs transition">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span>開催回選択（TOP画面）へ戻る</span>
+      </a>
+      <span class="text-xs text-slate-400 font-mono">FILE: cbts/gakuryoku_2.html</span>
+    </div>
+    <div class="w-full max-w-3xl bg-white rounded-xl shadow-lg border border-slate-200 overflow-hidden">
+      <!-- Top Official Banner -->
+      <div class="bg-[#0f3a6d] text-white px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <div class="flex items-center gap-2 text-blue-200 text-xs font-semibold tracking-wider uppercase mb-1">
+            <i class="fa-solid fa-desktop"></i>
+            <span>Computer Based Testing System - 2nd Session</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">【第2回】たくあんず学力テスト</h1>
+        </div>
+        <div class="bg-blue-900/70 border border-blue-400/30 rounded-lg px-3 py-1.5 text-right self-start sm:self-center">
+          <div class="text-xs text-blue-200">難易度・バージョン</div>
+          <div class="text-sm font-mono font-bold">一般教養・標準応用 / Ver. 2.1</div>
+        </div>
+      </div>
+
+      <!-- Exam Metadata & Rules -->
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-lg border border-slate-200 text-sm">
+          <div class="flex justify-between border-b sm:border-b-0 sm:border-r border-slate-200 pb-2 sm:pb-0 sm:pr-4">
+            <span class="text-slate-500 font-medium">作成・監修</span>
+            <span class="font-bold text-slate-800">さめちだよ (staff)</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500 font-medium">満点・配点</span>
+            <span class="font-bold text-slate-800">100点満点（各科目20点）</span>
+          </div>
+          <div class="flex justify-between border-b sm:border-b-0 sm:border-r border-slate-200 pb-2 sm:pb-0 sm:pr-4">
+            <span class="text-slate-500 font-medium">出題科目</span>
+            <span class="font-bold text-slate-800">国語・数学・理科・社会・英語</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-500 font-medium">出題レベル・範囲</span>
+            <span class="font-bold text-slate-800">社会人一般教養・中高標準（『1』〜『68』）</span>
+          </div>
+        </div>
+
+        <!-- Candidate Name Input -->
+        <div class="space-y-2">
+          <label for="input-candidate-name" class="block text-sm font-bold text-slate-800">
+            <i class="fa-solid fa-user-pen text-blue-600 mr-1.5"></i>受験者名（任意・成績レポートに表示されます）
+          </label>
+          <input type="text" id="input-candidate-name" placeholder="受験者" maxlength="24"
+            class="w-full sm:w-80 px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm font-medium text-slate-800 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100">
+        </div>
+
+        <!-- Time Selection -->
+        <div class="space-y-3">
+          <label class="block text-sm font-bold text-slate-800">
+            <i class="fa-regular fa-clock text-blue-600 mr-1.5"></i>制限時間を選択してください
+          </label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <button type="button" onclick="selectDuration(60)" id="dur-btn-60"
+              class="dur-btn border-2 border-slate-200 rounded-lg p-3 text-center transition hover:border-blue-400 focus:outline-none">
+              <div class="text-base sm:text-lg font-bold text-slate-800">60分</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">標準・スピード</div>
+            </button>
+            <button type="button" onclick="selectDuration(90)" id="dur-btn-90"
+              class="dur-btn border-2 border-blue-600 bg-blue-50 rounded-lg p-3 text-center transition focus:outline-none">
+              <div class="text-base sm:text-lg font-bold text-blue-700">90分</div>
+              <div class="text-[11px] text-blue-600 font-medium mt-0.5">推奨設定</div>
+            </button>
+            <button type="button" onclick="selectDuration(120)" id="dur-btn-120"
+              class="dur-btn border-2 border-slate-200 rounded-lg p-3 text-center transition hover:border-blue-400 focus:outline-none">
+              <div class="text-base sm:text-lg font-bold text-slate-800">120分</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">じっくり解答</div>
+            </button>
+            <button type="button" onclick="selectDuration(0)" id="dur-btn-0"
+              class="dur-btn border-2 border-slate-200 rounded-lg p-3 text-center transition hover:border-blue-400 focus:outline-none">
+              <div class="text-base sm:text-lg font-bold text-slate-800">制限なし</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">マイペース受験</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Important Notice Box -->
+        <div class="bg-blue-50/80 border-l-4 border-blue-600 p-4 rounded-r-lg space-y-2 text-sm text-slate-700">
+          <h2 class="font-bold text-blue-900 flex items-center gap-2">
+            <i class="fa-solid fa-circle-info text-blue-600"></i>
+            第2回の出題特徴と試験開始前のご案内
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            第2回は<strong>社会人向けの一般教養・実用知識をベースに、第1回より少し思考力を要する問題構成</strong>となっています（理科は「生物・物理」、社会は「世界史・日本史」の分野選択式）。開始前に<strong>操作説明チュートリアル</strong>を実施することもできます。
+          </p>
+        </div>
+
+        <!-- Start Action -->
+        <div class="pt-3 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-200">
+          <button type="button" onclick="startExam()"
+            class="text-xs text-slate-500 hover:text-blue-700 underline underline-offset-4 transition order-2 sm:order-1">
+            操作に慣れている方：チュートリアルをスキップして本番を開始
+          </button>
+          <button type="button" onclick="startTutorial()"
+            class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold px-7 py-3.5 rounded-lg shadow-md hover:shadow-lg transition flex items-center justify-center gap-2.5 text-base order-1 sm:order-2">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>チュートリアルを開始する</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1.5 TUTORIAL SCREEN (CBT操作説明＆練習チュートリアルモード)          -->
+  <!-- ===================================================================== -->
+  <div id="screen-tutorial" class="hidden flex-1 flex flex-col h-screen overflow-hidden">
+    <header class="bg-[#0f3a6d] text-white shadow-md z-20 shrink-0">
+      <div class="px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="bg-amber-400 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded">練習モード</span>
+          <h1 class="font-bold text-sm sm:text-base">
+            CBT操作説明＆練習チュートリアル（第2回）
+          </h1>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div id="tut-header-timer" class="flex items-center gap-1.5 bg-slate-900/70 border border-amber-400/50 rounded-lg px-2.5 py-1">
+            <i class="fa-regular fa-clock text-amber-300 text-xs"></i>
+            <span class="text-xs text-amber-200 font-bold">チュートリアル実施中（試験時間は減りません）</span>
+          </div>
+
+          <button type="button" onclick="openHelpModal()"
+            class="flex items-center gap-1 bg-blue-800 hover:bg-blue-700 border border-blue-400/40 text-xs font-medium px-2.5 py-1.5 rounded-lg transition"
+            title="操作ヘルプを開く (H / ?)">
+            <i class="fa-solid fa-circle-question text-blue-200"></i>
+            <span class="hidden sm:inline">操作ヘルプ</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="tut-header-tabs" class="bg-[#164b8a] px-3 sm:px-5 py-2 flex items-center gap-2 overflow-x-auto border-t border-blue-800/80 text-xs">
+        <span class="text-blue-200 font-bold shrink-0 mr-1">進行ステップ:</span>
+        <button type="button" onclick="goTutorialStep(1)" id="tut-step-pill-1" class="tut-pill px-3 py-1 rounded-full font-bold bg-white text-[#0f3a6d] whitespace-nowrap">
+          Step 1: 画面と基本選択
+        </button>
+        <i class="fa-solid fa-chevron-right text-blue-400 text-[10px]"></i>
+        <button type="button" onclick="goTutorialStep(2)" id="tut-step-pill-2" class="tut-pill px-3 py-1 rounded-full font-bold bg-blue-900/60 text-blue-200 whitespace-nowrap">
+          Step 2: 見直しフラグ＆マップ
+        </button>
+        <i class="fa-solid fa-chevron-right text-blue-400 text-[10px]"></i>
+        <button type="button" onclick="goTutorialStep(3)" id="tut-step-pill-3" class="tut-pill px-3 py-1 rounded-full font-bold bg-blue-900/60 text-blue-200 whitespace-nowrap">
+          Step 3: 複数選択＆分野選択
+        </button>
+        <i class="fa-solid fa-chevron-right text-blue-400 text-[10px]"></i>
+        <button type="button" onclick="goTutorialStep(4)" id="tut-step-pill-4" class="tut-pill px-3 py-1 rounded-full font-bold bg-blue-900/60 text-blue-200 whitespace-nowrap">
+          Step 4: 終了・提出手順
+        </button>
+      </div>
+    </header>
+
+    <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+      <main id="tut-main-area" class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 bg-slate-100">
+        <div id="tut-content-container" class="max-w-4xl mx-auto space-y-5 pb-16">
+          <!-- Injected by renderTutorialStep() -->
+        </div>
+      </main>
+
+      <aside id="tut-sidebar-map" class="w-full lg:w-80 xl:w-96 bg-white border-t lg:border-t-0 lg:border-l border-slate-200 flex flex-col shrink-0 max-h-[38vh] lg:max-h-none">
+        <div class="p-3 sm:p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+          <div class="font-bold text-sm text-slate-800 flex items-center gap-1.5">
+            <i class="fa-solid fa-table-cells text-blue-600"></i>
+            <span>練習用 解答状況マップ</span>
+          </div>
+          <span class="text-xs font-mono font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded border border-amber-300">
+            練習エリア
+          </span>
+        </div>
+
+        <div class="px-3 py-2 bg-white border-b border-slate-100 flex flex-wrap items-center gap-3 text-[11px] text-slate-600">
+          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-white border border-slate-300 inline-block"></span>未解答</span>
+          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-blue-600 inline-block"></span>解答済</span>
+          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-amber-400 inline-block"></span>見直しフラグ</span>
+          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm ring-2 ring-blue-700 bg-blue-100 inline-block"></span>表示中</span>
+        </div>
+
+        <div class="p-4 space-y-4 overflow-y-auto flex-1">
+          <div>
+            <div class="text-xs font-bold text-slate-700 mb-2">練習問題パネル（クリックで移動体験）</div>
+            <div id="tut-map-buttons" class="grid grid-cols-3 gap-2"></div>
+          </div>
+
+          <div class="bg-blue-50/80 border border-blue-200 rounded-lg p-3.5 text-xs text-slate-700 space-y-1.5">
+            <div class="font-bold text-blue-900"><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i>操作のポイント</div>
+            <p>本番試験では右側に全5科目（解答番号『1』〜『68』）のパネルが一覧表示されます。番号を押すとその問題へ一瞬でジャンプできます。</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. EXAM SCREEN (本番CBT試験画面)                                      -->
+  <!-- ===================================================================== -->
+  <div id="screen-exam" class="hidden flex-1 flex flex-col h-screen overflow-hidden">
+    <header class="bg-[#0f3a6d] text-white shadow-md z-20 shrink-0">
+      <div class="px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="bg-blue-500/30 border border-blue-300/30 text-xs font-mono px-2 py-0.5 rounded shrink-0">CBT</span>
+          <h1 class="font-bold text-sm sm:text-base truncate max-w-[160px] sm:max-w-none">
+            【第2回】たくあんず学力テスト
+          </h1>
+          <span id="header-candidate-badge" class="hidden md:inline-flex items-center gap-1 bg-blue-950/60 border border-blue-400/30 text-blue-100 text-xs px-2.5 py-0.5 rounded-full">
+            <i class="fa-solid fa-user text-[10px]"></i>
+            <span id="header-candidate-name">受験者</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2.5">
+          <button type="button" id="btn-font-toggle" onclick="toggleFontSize()"
+            class="flex items-center gap-1 bg-blue-800 hover:bg-blue-700 border border-blue-400/40 text-xs font-medium px-2 py-1.5 rounded-lg transition"
+            title="文字サイズ切替（標準 / 大 / 特大）">
+            <i class="fa-solid fa-text-height"></i>
+            <span id="font-size-label" class="hidden sm:inline">文字:標準</span>
+          </button>
+
+          <button type="button" onclick="openHelpModal()"
+            class="flex items-center gap-1 bg-blue-800 hover:bg-blue-700 border border-blue-400/40 text-xs font-medium px-2.5 py-1.5 rounded-lg transition"
+            title="操作ヘルプを表示する (H / ?)">
+            <i class="fa-solid fa-circle-question text-amber-300"></i>
+            <span class="hidden sm:inline">操作ヘルプ</span>
+          </button>
+
+          <button type="button" id="btn-calc-toggle" onclick="toggleCalculator()"
+            class="hidden items-center gap-1.5 bg-blue-800 hover:bg-blue-700 border border-blue-400/40 text-xs font-medium px-2.5 py-1.5 rounded-lg transition"
+            title="数学用電卓を開く">
+            <i class="fa-solid fa-calculator text-amber-300"></i>
+            <span class="hidden sm:inline">電卓</span>
+          </button>
+
+          <div class="flex items-center gap-1.5 bg-slate-900/70 border border-blue-400/30 rounded-lg px-2.5 py-1">
+            <i class="fa-regular fa-clock text-blue-300 text-xs"></i>
+            <span class="text-xs text-blue-200 hidden sm:inline">残り時間:</span>
+            <span id="timer-display" class="font-mono font-bold text-sm sm:text-base tracking-wider text-white">90:00</span>
+            <button type="button" onclick="toggleTimerVisibility()" id="btn-timer-vis"
+              class="ml-1 text-blue-300 hover:text-white text-xs p-1 rounded" title="残り時間の表示/非表示を切替">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+
+          <button type="button" onclick="openSubmitModal()"
+            class="bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-slate-950 font-bold text-xs sm:text-sm px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg shadow transition flex items-center gap-1.5">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>試験終了</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="bg-[#164b8a] px-2 sm:px-5 flex items-center overflow-x-auto border-t border-blue-800/80">
+        <button type="button" onclick="switchSubject('kokugo')" id="tab-kokugo"
+          class="subj-tab px-3 sm:px-5 py-2.5 text-xs sm:text-sm font-bold border-b-4 border-white text-white whitespace-nowrap flex items-center gap-1.5 transition">
+          <span>国語</span>
+          <span id="badge-tab-kokugo" class="text-[11px] bg-blue-900/80 px-1.5 py-0.5 rounded-full font-mono">0/15</span>
+        </button>
+        <button type="button" onclick="switchSubject('sugaku')" id="tab-sugaku"
+          class="subj-tab px-3 sm:px-5 py-2.5 text-xs sm:text-sm font-bold border-b-4 border-transparent text-blue-200 hover:text-white whitespace-nowrap flex items-center gap-1.5 transition">
+          <span>数学</span>
+          <span id="badge-tab-sugaku" class="text-[11px] bg-blue-900/50 px-1.5 py-0.5 rounded-full font-mono">0/10</span>
+        </button>
+        <button type="button" onclick="switchSubject('rika')" id="tab-rika"
+          class="subj-tab px-3 sm:px-5 py-2.5 text-xs sm:text-sm font-bold border-b-4 border-transparent text-blue-200 hover:text-white whitespace-nowrap flex items-center gap-1.5 transition">
+          <span>理科</span>
+          <span id="badge-tab-rika" class="text-[11px] bg-blue-900/50 px-1.5 py-0.5 rounded-full font-mono">0/16</span>
+        </button>
+        <button type="button" onclick="switchSubject('shakai')" id="tab-shakai"
+          class="subj-tab px-3 sm:px-5 py-2.5 text-xs sm:text-sm font-bold border-b-4 border-transparent text-blue-200 hover:text-white whitespace-nowrap flex items-center gap-1.5 transition">
+          <span>社会</span>
+          <span id="badge-tab-shakai" class="text-[11px] bg-blue-900/50 px-1.5 py-0.5 rounded-full font-mono">0/16</span>
+        </button>
+        <button type="button" onclick="switchSubject('eigo')" id="tab-eigo"
+          class="subj-tab px-3 sm:px-5 py-2.5 text-xs sm:text-sm font-bold border-b-4 border-transparent text-blue-200 hover:text-white whitespace-nowrap flex items-center gap-1.5 transition">
+          <span>英語</span>
+          <span id="badge-tab-eigo" class="text-[11px] bg-blue-900/50 px-1.5 py-0.5 rounded-full font-mono">0/10</span>
+        </button>
+        <div class="ml-auto pl-2">
+          <button type="button" onclick="switchSubject('review')" id="tab-review"
+            class="subj-tab px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-bold border-b-4 border-transparent text-amber-200 hover:text-white whitespace-nowrap flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-list-check"></i>
+            <span>見直し一覧</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+      <main id="main-question-area" class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 bg-slate-100">
+        <div id="question-container" class="max-w-4xl mx-auto space-y-5 pb-16"></div>
+      </main>
+
+      <aside class="w-full lg:w-80 xl:w-96 bg-white border-t lg:border-t-0 lg:border-l border-slate-200 flex flex-col shrink-0 max-h-[38vh] lg:max-h-none">
+        <div class="p-3 sm:p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+          <div class="font-bold text-sm text-slate-800 flex items-center gap-1.5">
+            <i class="fa-solid fa-table-cells text-blue-600"></i>
+            <span>解答状況マップ</span>
+          </div>
+          <div id="total-progress-text" class="text-xs font-mono font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
+            解答済: 0 / 67
+          </div>
+        </div>
+
+        <div class="px-3 py-2 bg-white border-b border-slate-100 flex flex-wrap items-center gap-3 text-[11px] text-slate-600">
+          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-white border border-slate-300 inline-block"></span>未解答</span>
+          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-blue-600 inline-block"></span>解答済</span>
+          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-amber-400 inline-block"></span>要見直し</span>
+          <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm ring-2 ring-blue-700 bg-blue-100 inline-block"></span>表示中</span>
+        </div>
+
+        <div id="answer-map-grid" class="flex-1 overflow-y-auto p-3 sm:p-4 space-y-4"></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. RESULT SCREEN (採点結果・詳細解説レポート画面)                     -->
+  <!-- ===================================================================== -->
+  <div id="screen-result" class="hidden flex-1 overflow-y-auto p-4 sm:p-8 bg-slate-100">
+    <div class="max-w-5xl mx-auto space-y-6 pb-16">
+      <div class="bg-white rounded-xl shadow-md border border-slate-200 overflow-hidden">
+        <div class="bg-[#0f3a6d] text-white px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="text-xs text-blue-200 font-semibold uppercase tracking-wider">Exam Result Report - 2nd Session</div>
+            <h1 class="text-xl sm:text-2xl font-bold mt-0.5">【第2回】たくあんず学力テスト 採点結果</h1>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 self-start sm:self-center">
+            <a href="../index.html"
+              class="bg-blue-900/80 hover:bg-blue-800 border border-blue-400/40 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-lg transition flex items-center gap-2">
+              <i class="fa-solid fa-house"></i>
+              <span>回選択TOPへ</span>
+            </a>
+            <button type="button" onclick="resetExam()"
+              class="bg-white/15 hover:bg-white/25 border border-white/30 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-lg transition flex items-center gap-2">
+              <i class="fa-solid fa-rotate-right"></i>
+              <span>最初から再受験する</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+          <div class="bg-blue-50/70 border-2 border-blue-200 rounded-2xl p-6 text-center flex flex-col items-center justify-center">
+            <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">総合得点</div>
+            <div class="mt-2 flex items-baseline justify-center gap-1">
+              <span id="res-total-score" class="text-5xl sm:text-6xl font-extrabold text-[#0f3a6d] font-mono">0</span>
+              <span class="text-lg font-bold text-slate-500">/ 100点</span>
+            </div>
+            <div id="res-rank-badge" class="mt-3 px-4 py-1 rounded-full text-sm font-bold bg-blue-100 text-blue-800">
+              評価: -
+            </div>
+            <div class="mt-4 pt-3 border-t border-blue-200/70 w-full text-xs text-slate-600 space-y-1">
+              <div>受験者：<strong id="res-candidate-name" class="text-slate-800">受験者</strong></div>
+              <div>正答率：<strong id="res-accuracy" class="text-slate-800">0%</strong> ／ 所要時間：<strong id="res-time-taken" class="text-slate-800">0分00秒</strong></div>
+              <div id="res-elective-summary" class="text-[11px] text-slate-500"></div>
+            </div>
+          </div>
+
+          <div id="subject-bars-container" class="lg:col-span-2 space-y-3.5"></div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="p-4 sm:p-6 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h2 class="font-bold text-base sm:text-lg text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-file-circle-check text-blue-600"></i>
+            <span>設問別 解答・解説一覧</span>
+          </h2>
+          <div class="flex flex-wrap items-center gap-3">
+            <select id="filter-subject" onchange="renderResultDetails()"
+              class="text-xs sm:text-sm font-bold border border-slate-300 rounded-lg px-3 py-1.5 bg-white text-slate-700 focus:outline-none focus:border-blue-600">
+              <option value="all">すべての科目を表示</option>
+              <option value="kokugo">国語のみ</option>
+              <option value="sugaku">数学のみ</option>
+              <option value="rika">理科のみ</option>
+              <option value="shakai">社会のみ</option>
+              <option value="eigo">英語のみ</option>
+            </select>
+            <label class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-700 cursor-pointer">
+              <input type="checkbox" id="filter-wrong-only" onchange="renderResultDetails()"
+                class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500">
+              <span>不正解・未解答のみ表示</span>
+            </label>
+          </div>
+        </div>
+        <div id="result-details-list" class="divide-y divide-slate-200"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODALS & FLOATING TOOLS                                               -->
+  <!-- ===================================================================== -->
+
+  <!-- Operation Help Modal Window -->
+  <div id="modal-help" onclick="if(event.target === this) closeHelpModal()"
+    class="hidden fixed inset-0 bg-slate-900/65 backdrop-blur-xs z-50 flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-xl shadow-2xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden border border-slate-200">
+      <div class="bg-[#0f3a6d] text-white px-5 py-3.5 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-circle-question text-amber-300 text-lg"></i>
+          <div>
+            <h3 class="font-bold text-base leading-tight">CBT試験システム 操作ヘルプ</h3>
+            <p class="text-[11px] text-blue-200">試験中いつでも確認できます（残り時間のカウントは継続します）</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeHelpModal()" aria-label="ヘルプを閉じる"
+          class="w-8 h-8 rounded-lg bg-blue-900/60 hover:bg-blue-800 text-blue-100 hover:text-white flex items-center justify-center transition">
+          <i class="fa-solid fa-xmark text-base"></i>
+        </button>
+      </div>
+
+      <div class="bg-slate-100 px-3 sm:px-5 pt-2.5 flex items-center gap-1.5 overflow-x-auto border-b border-slate-200 shrink-0 text-xs font-bold">
+        <button type="button" onclick="switchHelpTab(1)" id="help-tab-1"
+          class="help-tab px-3.5 py-2 rounded-t-lg border-t border-x border-slate-200 bg-white text-[#0f3a6d] whitespace-nowrap transition">
+          ① 基本操作・画面の見方
+        </button>
+        <button type="button" onclick="switchHelpTab(2)" id="help-tab-2"
+          class="help-tab px-3.5 py-2 rounded-t-lg border-t border-x border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap transition">
+          ② 解答マップ・見直しフラグ
+        </button>
+        <button type="button" onclick="switchHelpTab(3)" id="help-tab-3"
+          class="help-tab px-3.5 py-2 rounded-t-lg border-t border-x border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap transition">
+          ③ 分野選択（理科・社会）
+        </button>
+        <button type="button" onclick="switchHelpTab(4)" id="help-tab-4"
+          class="help-tab px-3.5 py-2 rounded-t-lg border-t border-x border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap transition">
+          ④ ショートカット・提出手順
+        </button>
+      </div>
+
+      <div id="help-modal-body" class="p-5 sm:p-6 overflow-y-auto flex-1 text-sm text-slate-700 space-y-4"></div>
+
+      <div class="bg-slate-50 px-5 py-3 border-t border-slate-200 flex items-center justify-between shrink-0">
+        <span class="text-xs text-slate-500 hidden sm:inline">
+          <kbd class="px-1.5 py-0.5 bg-white border border-slate-300 rounded text-[11px] font-mono">Esc</kbd> または背景クリックでも閉じることができます
+        </span>
+        <button type="button" onclick="closeHelpModal()"
+          class="ml-auto bg-[#0f3a6d] hover:bg-blue-900 text-white font-bold text-sm px-6 py-2 rounded-lg shadow-xs transition">
+          閉じる
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit Confirmation Modal -->
+  <div id="modal-submit" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
+      <div class="bg-[#0f3a6d] text-white px-5 py-4 flex items-center gap-2.5">
+        <i class="fa-solid fa-circle-question text-amber-300 text-lg"></i>
+        <h3 class="font-bold text-base">試験終了（解答提出）の確認</h3>
+      </div>
+      <div class="p-6 space-y-4">
+        <p class="text-sm text-slate-700 leading-relaxed">
+          試験を終了して解答を提出しますか？提出後は解答の変更ができません。
+        </p>
+        <div id="submit-warning-box" class="bg-amber-50 border border-amber-200 rounded-lg p-3.5 text-xs text-amber-900 space-y-1"></div>
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button type="button" onclick="closeSubmitModal()"
+            class="px-4 py-2.5 rounded-lg border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50 transition">
+            試験画面に戻る
+          </button>
+          <button type="button" onclick="finishExam(false)"
+            class="px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow transition">
+            提出して採点する
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Time Up Notification Modal -->
+  <div id="modal-timeup" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200 text-center p-6 space-y-4">
+      <div class="w-14 h-14 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto text-2xl">
+        <i class="fa-solid fa-hourglass-end"></i>
+      </div>
+      <h3 class="font-bold text-lg text-slate-900">制限時間が終了しました</h3>
+      <p class="text-sm text-slate-600">
+        試験時間が終了したため、現在の解答内容で自動的に提出しました。採点結果を確認してください。
+      </p>
+      <button type="button" onclick="closeTimeupModal()"
+        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg shadow transition">
+        採点結果を見る
+      </button>
+    </div>
+  </div>
+
+  <!-- Confirm Start Real Exam Modal (From Tutorial Step 4) -->
+  <div id="modal-start-real-exam" class="hidden fixed inset-0 bg-slate-900/65 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl shadow-2xl max-w-md w-full overflow-hidden border border-slate-200">
+      <div class="bg-[#0f3a6d] text-white px-5 py-4 flex items-center gap-2.5">
+        <i class="fa-solid fa-play-circle text-amber-300 text-lg"></i>
+        <h3 class="font-bold text-base">本番試験の開始確認</h3>
+      </div>
+      <div class="p-6 space-y-4">
+        <p class="text-sm text-slate-700 leading-relaxed">
+          チュートリアルお疲れさまでした。これより<strong>【第2回】たくあんず学力テスト</strong>の本番試験を開始します。
+        </p>
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-3.5 text-xs text-blue-900 space-y-1">
+          <div>・受験者名：<strong id="confirm-start-name">受験者</strong></div>
+          <div>・試験時間：<strong id="confirm-start-duration">90分</strong></div>
+          <div>・「開始する」を押すと同時に試験タイマーが作動します。</div>
+        </div>
+        <div class="flex items-center justify-end gap-3 pt-2">
+          <button type="button" onclick="closeStartRealExamModal()"
+            class="px-4 py-2.5 rounded-lg border border-slate-300 text-slate-700 font-bold text-sm hover:bg-slate-50 transition">
+            チュートリアルに戻る
+          </button>
+          <button type="button" onclick="confirmAndStartRealExam()"
+            class="px-5 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow transition flex items-center gap-1.5">
+            <span>本番試験を開始する</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Simple Calculator (For Math) -->
+  <div id="floating-calculator" class="hidden fixed bottom-4 right-4 z-40 w-64 bg-slate-800 text-white rounded-xl shadow-2xl border border-slate-600 overflow-hidden">
+    <div class="bg-slate-900 px-3 py-2 flex items-center justify-between text-xs font-bold border-b border-slate-700">
+      <span class="flex items-center gap-1.5 text-amber-300"><i class="fa-solid fa-calculator"></i> 数学用電卓</span>
+      <button type="button" onclick="toggleCalculator()" class="text-slate-400 hover:text-white p-1">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <div class="p-3 space-y-2">
+      <div id="calc-display" class="bg-slate-950 text-right font-mono text-xl px-3 py-2 rounded border border-slate-700 overflow-x-auto">0</div>
+      <div class="grid grid-cols-4 gap-1.5 text-sm font-bold">
+        <button type="button" onclick="calcInput('C')" class="col-span-2 bg-red-600/80 hover:bg-red-600 py-2 rounded">AC</button>
+        <button type="button" onclick="calcInput('BS')" class="bg-slate-700 hover:bg-slate-600 py-2 rounded"><i class="fa-solid fa-delete-left"></i></button>
+        <button type="button" onclick="calcInput('/')" class="bg-amber-600 hover:bg-amber-500 py-2 rounded">÷</button>
+
+        <button type="button" onclick="calcInput('7')" class="bg-slate-700 hover:bg-slate-600 py-2 rounded">7</button>
+        <button type="button" onclick="calcInput('8')" class="bg-slate-700 hover:bg-slate-600 py-2 rounded">8</button>
+        <button type="button" onclick="calcInput('9')" class="bg-slate-700 hover:bg-slate-600 py-2 rounded">9</button>
+        <button type="button" onclick="calcInput('*')" class="bg-amber-600 hover:bg-amber-500 py-2 rounded">×</button>
+
+        <button type="button" onclick="calcInput('4')" class="bg-slate-700 hover:bg-slate-600 py-2 rounded">4</button>
+        <button type="button" onclick="calcInput('5')" class="bg-slate-700 hover:bg-slate-600 py-2 rounded">5</button>
+        <button type="button" onclick="calcInput('6')" class="bg-slate-700 hover:bg-slate-600 py-2 rounded">6</button>
+        <button type="button" onclick="calcInput('-')" class="bg-amber-600 hover:bg-amber-500 py-2 rounded">−</button>
+
+        <button type="button" onclick="calcInput('1')" class="bg-slate-700 hover:bg-slate-600 py-2 rounded">1</button>
+        <button type="button" onclick="calcInput('2')" class="bg-slate-700 hover:bg-slate-600 py-2 rounded">2</button>
+        <button type="button" onclick="calcInput('3')" class="bg-slate-700 hover:bg-slate-600 py-2 rounded">3</button>
+        <button type="button" onclick="calcInput('+')" class="bg-amber-600 hover:bg-amber-500 py-2 rounded">＋</button>
+
+        <button type="button" onclick="calcInput('0')" class="col-span-2 bg-slate-700 hover:bg-slate-600 py-2 rounded">0</button>
+        <button type="button" onclick="calcInput('.')" class="bg-slate-700 hover:bg-slate-600 py-2 rounded">.</button>
+        <button type="button" onclick="calcInput('=')" class="bg-blue-600 hover:bg-blue-500 py-2 rounded">＝</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC & 2ND SESSION QUESTION DATABASE          -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 0. PORTAL ACCESS & PUBLICATION GUARD (準備中・URL直打ち遷移ブロック)
+    // =========================================================================
+    const EXAM_RELEASE_CONFIG = {
+      round: 2,
+      fileName: 'cbts/gakuryoku_2.html',
+      isPublished: true // false（準備中）に設定すると、直接URLを指定しても一切受験できずTOP画面へ自動リダイレクトします
+    };
+
+    (function enforcePortalAccessGuard() {
+      const isBlobPreview = window.location.protocol === 'blob:';
+      const params = new URLSearchParams(window.location.search);
+      const fromPortal = params.get('from') === 'portal';
+      let hasValidToken = false;
+      try {
+        const raw = sessionStorage.getItem('takuanzu_cbt_authorized');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.round === EXAM_RELEASE_CONFIG.round && parsed.status === 'available') {
+            hasValidToken = true;
+          }
+        }
+      } catch (e) {}
+
+      // 公開済み(isPublished: true)かつblobプレビュー環境の場合はプレビュー表示を許可
+      if (EXAM_RELEASE_CONFIG.isPublished && isBlobPreview) {
+        return;
+      }
+
+      // 準備中（isPublished: false）またはTOP画面を経由しない直リンクアクセスを遮断して自動リダイレクト
+      if (!EXAM_RELEASE_CONFIG.isPublished || (!fromPortal && !hasValidToken)) {
+        const reason = !EXAM_RELEASE_CONFIG.isPublished ? 'coming_soon' : 'direct_access';
+        const redirectUrl = `../index.html?blocked=${reason}&round=${EXAM_RELEASE_CONFIG.round}`;
+
+        if (!isBlobPreview) {
+          try {
+            window.location.replace(redirectUrl);
+          } catch (e) {}
+        }
+
+        // 画面描画を即座にブロックし、案内画面を表示
+        document.documentElement.style.visibility = 'hidden';
+        document.addEventListener('DOMContentLoaded', () => {
+          document.documentElement.style.visibility = 'visible';
+          document.body.innerHTML = `
+            <div class="min-h-screen flex items-center justify-center p-4 bg-slate-100">
+              <div class="max-w-md w-full bg-white rounded-xl shadow-lg border border-slate-200 overflow-hidden text-center">
+                <div class="bg-[#0f3a6d] text-white px-5 py-4 font-bold text-base flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-lock text-amber-300"></i>
+                  <span>${!EXAM_RELEASE_CONFIG.isPublished ? 'この試験回は現在【準備中】です' : 'TOP画面から受験回を選択してください'}</span>
+                </div>
+                <div class="p-6 space-y-4">
+                  <p class="text-sm text-slate-700 leading-relaxed">
+                    ${!EXAM_RELEASE_CONFIG.isPublished
+                      ? '選択された試験回は現在準備中のため受験画面へ遷移できません。TOP画面へ自動的に戻ります。'
+                      : 'URLの直接指定によるアクセスは制限されています。TOP画面（index.html）から公開中の試験回を選択してください。'}
+                  </p>
+                  <a href="${redirectUrl}"
+                    class="inline-flex items-center justify-center gap-2 w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm py-3 px-5 rounded-lg shadow transition">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>TOP画面（開催回一覧）へ戻る</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          `;
+          if (!isBlobPreview) {
+            setTimeout(() => {
+              try { window.location.href = redirectUrl; } catch (e) {}
+            }, 800);
+          }
+        });
+      }
+    })();
+
+    // =========================================================================
+    // 1. EXAM DATA DEFINITION (【第2回】たくあんず学力テスト：中学〜高校レベル)
+    // =========================================================================
+    const SUBJECTS = [
+      { id: 'kokugo', name: '国語', maxScore: 20 },
+      { id: 'sugaku', name: '数学', maxScore: 20 },
+      { id: 'rika',   name: '理科', maxScore: 20 },
+      { id: 'shakai', name: '社会', maxScore: 20 },
+      { id: 'eigo',   name: '英語', maxScore: 20 }
+    ];
+
+    const KOKUGO_LEAD_TEXT_02 = `つれづれなるままに、日暮らし、硯（すずり）にむかひて、心にうつりゆくよしなしごとを、そこはかとなく書きつくれば、<u class="exam-underline">あやしうこそものぐるほしけれ</u>。世にしれぬことのみ多かり。人の上をのみはかりて、おのが身のほどを知らぬこそ、いと<u class="exam-underline">をこ</u>なれ。何事も、古き世ぞしたはしき。今様は、むげにいやしくこそなりゆくめれ。`;
+
+    const QUESTION_BANK = [
+      // ==================== 国語 (20点：1点×10 + 2点×5) ====================
+      {
+        uid: 'q_1', subject: 'kokugo', ansNums: [1], points: 1, type: 'single',
+        sectionTitle: '問1 ビジネス・日常の漢字表記（各1点）',
+        instruction: '次の下線部のカタカナを漢字に直したものとして最も適当なものを選べ。',
+        questionText: '(1) 会議で混乱した意見の<u class="exam-underline">シュウシュウ</u>を図る。',
+        options: [
+          { key: 'ア', label: '収集' },
+          { key: 'イ', label: '収拾' },
+          { key: 'ウ', label: '収習' },
+          { key: 'エ', label: '修拾' }
+        ],
+        correct: ['イ'],
+        explanation: '混乱した事態や意見をおさめてまとめることは「収拾（しゅうしゅう）」と書きます。「収集」はデータや物を集めることです。'
+      },
+      {
+        uid: 'q_2', subject: 'kokugo', ansNums: [2], points: 1, type: 'single',
+        sectionTitle: '問1 ビジネス・日常の漢字表記（各1点）',
+        instruction: '次の下線部のカタカナを漢字に直したものとして最も適当なものを選べ。',
+        questionText: '(2) 長年にわたる功績を<u class="exam-underline">ショウサン</u>する。',
+        options: [
+          { key: 'ア', label: '称賛' },
+          { key: 'イ', label: '勝算' },
+          { key: 'ウ', label: '昇産' },
+          { key: 'エ', label: '照参' }
+        ],
+        correct: ['ア'],
+        explanation: 'ほめたたえることは「称賛（賞賛）」と書きます。「勝算」は勝てる見込みのことです。'
+      },
+      {
+        uid: 'q_3', subject: 'kokugo', ansNums: [3], points: 1, type: 'single',
+        sectionTitle: '問1 ビジネス・日常の漢字表記（各1点）',
+        instruction: '次の下線部のカタカナを漢字に直したものとして最も適当なものを選べ。',
+        questionText: '(3) 両社の提案を<u class="exam-underline">セッチュウ</u>した折衷案をまとめる。',
+        options: [
+          { key: 'ア', label: '接中' },
+          { key: 'イ', label: '折衷' },
+          { key: 'ウ', label: '節忠' },
+          { key: 'エ', label: '設柱' }
+        ],
+        correct: ['イ'],
+        explanation: '異なる考えや様式の良いところを取り合わせることを「折衷（せっちゅう）」といいます。'
+      },
+      {
+        uid: 'q_4', subject: 'kokugo', ansNums: [4], points: 1, type: 'single',
+        sectionTitle: '問1 ビジネス・日常の漢字表記（各1点）',
+        instruction: '次の下線部のカタカナを漢字に直したものとして最も適当なものを選べ。',
+        questionText: '(4) 予算管理の<u class="exam-underline">ズサン</u>さが問題視された。',
+        options: [
+          { key: 'ア', label: '図算' },
+          { key: 'イ', label: '頭散' },
+          { key: 'ウ', label: '杜撰' },
+          { key: 'エ', label: '途参' }
+        ],
+        correct: ['ウ'],
+        explanation: '物事の進め方や調べ方が大ざっぱで誤りが多いことを「杜撰（ずさん）」と書きます。'
+      },
+      {
+        uid: 'q_5', subject: 'kokugo', ansNums: [5], points: 1, type: 'single',
+        sectionTitle: '問1 ビジネス・日常の漢字表記（各1点）',
+        instruction: '次の下線部のカタカナを漢字に直したものとして最も適当なものを選べ。',
+        questionText: '(5) 契約上のトラブルを未然に<u class="exam-underline">カイヒ</u>する。',
+        options: [
+          { key: 'ア', label: '開披' },
+          { key: 'イ', label: '回飛' },
+          { key: 'ウ', label: '改非' },
+          { key: 'エ', label: '回避' }
+        ],
+        correct: ['エ'],
+        explanation: '避けて通ることは「回避（かいひ）」と書きます。'
+      },
+      {
+        uid: 'q_6', subject: 'kokugo', ansNums: [6], points: 1, type: 'single',
+        sectionTitle: '問2 漢字の読み・大人の語彙力（各1点）',
+        instruction: '次の下線部の漢字の読み、または慣用表現の意味として適当なものを選べ。',
+        questionText: '(1) 交渉相手を巧みに<u class="exam-underline">懐柔</u>する。',
+        options: [
+          { key: 'ア', label: 'かいじゅう' },
+          { key: 'イ', label: 'ふところやわ' },
+          { key: 'ウ', label: 'かいにゅう' },
+          { key: 'エ', label: 'かいゆう' }
+        ],
+        correct: ['ア'],
+        explanation: 'うまく手なずけて自分の思い通りに動かす「懐柔」は「かいじゅう」と読みます。'
+      },
+      {
+        uid: 'q_7', subject: 'kokugo', ansNums: [7], points: 1, type: 'single',
+        sectionTitle: '問2 漢字の読み・大人の語彙力（各1点）',
+        instruction: '次の下線部の漢字の読み、または慣用表現の意味として適当なものを選べ。',
+        questionText: '(2) 議論が<u class="exam-underline">紛糾</u>して結論が持ち越しになった。',
+        options: [
+          { key: 'ア', label: 'ふんきゅう' },
+          { key: 'イ', label: 'ふんしゅう' },
+          { key: 'ウ', label: 'ふきゅう' },
+          { key: 'エ', label: 'ふんこう' }
+        ],
+        correct: ['ア'],
+        explanation: '意見が対立して物事がもつれ乱れる「紛糾」は「ふんきゅう」と読みます。'
+      },
+      {
+        uid: 'q_8', subject: 'kokugo', ansNums: [8], points: 1, type: 'single',
+        sectionTitle: '問2 漢字の読み・大人の語彙力（各1点）',
+        instruction: '次の下線部の漢字の読み、または慣用表現の意味として適当なものを選べ。',
+        questionText: '(3) 今後の経営方針に重要な<u class="exam-underline">示唆</u>を与える。',
+        options: [
+          { key: 'ア', label: 'しさ' },
+          { key: 'イ', label: 'ししゃ' },
+          { key: 'ウ', label: 'じさ' },
+          { key: 'エ', label: 'ししょう' }
+        ],
+        correct: ['ア'],
+        explanation: 'それとなく教え示す「示唆」は「しさ」と読みます（ニュースやビジネスで頻出の語彙です）。'
+      },
+      {
+        uid: 'q_9', subject: 'kokugo', ansNums: [9], points: 1, type: 'single',
+        sectionTitle: '問2 漢字の読み・大人の語彙力（各1点）',
+        instruction: '次の下線部の漢字の読み、または慣用表現の意味として適当なものを選べ。',
+        questionText: '(4) 慣用表現「<u class="exam-underline">画竜点睛</u>（がりょうてんせい）を欠く」の意味として最も適当なものを選べ。',
+        options: [
+          { key: 'ア', label: '物事を完成させるための最後の大切な仕上げが抜けていること' },
+          { key: 'イ', label: '全体の流れを見失い、細かい部分だけにこだわっていること' },
+          { key: 'ウ', label: '見かけばかり立派で、中身が伴っていないこと' },
+          { key: 'エ', label: '全く関係のない二つの物事を無理に結びつけること' }
+        ],
+        correct: ['ア'],
+        explanation: '「画竜点睛」は竜の絵を描いて最後に瞳を入れたら天に昇ったという故事から、物事を完成させる最後の肝心な仕上げを意味します。'
+      },
+      {
+        uid: 'q_10', subject: 'kokugo', ansNums: [10], points: 1, type: 'single',
+        sectionTitle: '問2 漢字の読み・大人の語彙力（各1点）',
+        instruction: '次の下線部の漢字の読み、または慣用表現の意味として適当なものを選べ。',
+        questionText: '(5) 文化庁の調査でも誤用が多い言葉「<u class="exam-underline">憮然</u>（ぶぜん）とする」の本来の意味として適当なものを選べ。',
+        options: [
+          { key: 'ア', label: '失望したり驚いたりしてぼんやりする様子' },
+          { key: 'イ', label: '激しく怒って顔色を変える様子' },
+          { key: 'ウ', label: '得意になって自慢げに振る舞う様子' },
+          { key: 'エ', label: '悲しみのあまり声を上げて泣き崩れる様子' }
+        ],
+        correct: ['ア'],
+        explanation: '「憮然」は本来「失望・落胆してぼんやりする様子」を表します。「腹を立てる」という意味で使われることがありますが本来は誤用です。'
+      },
+      {
+        uid: 'q_11', subject: 'kokugo', ansNums: [11], points: 2, type: 'single',
+        sectionTitle: '問3 古典教養・『徒然草』（各2点）',
+        instruction: '次の文章（『徒然草』より）を読み、問いに答えよ。',
+        leadText: KOKUGO_LEAD_TEXT_02,
+        questionText: '(1) 冒頭の「つれづれなるままに〜」で広く知られる随筆『徒然草』の作者は誰か。',
+        options: [
+          { key: 'ア', label: '鴨長明' },
+          { key: 'イ', label: '吉田兼好（兼好法師）' },
+          { key: 'ウ', label: '清少納言' },
+          { key: 'エ', label: '紫式部' }
+        ],
+        correct: ['イ'],
+        explanation: '『徒然草』は鎌倉時代末期〜南北朝時代に成立した随筆で、作者は吉田兼好（兼好法師）です。'
+      },
+      {
+        uid: 'q_12', subject: 'kokugo', ansNums: [12], points: 2, type: 'single',
+        sectionTitle: '問3 古典教養・『徒然草』（各2点）',
+        instruction: '次の文章（『徒然草』より）を読み、問いに答えよ。',
+        leadText: KOKUGO_LEAD_TEXT_02,
+        questionText: '(2) 下線部「あやしうこそものぐるほしけれ」の「こそ〜けれ」のように、特定の助詞が文末の活用形を変化させて意味を強める文法規則を何というか。',
+        options: [
+          { key: 'ア', label: '係り結びの法則' },
+          { key: 'イ', label: '倒置法' },
+          { key: 'ウ', label: '体言止め' },
+          { key: 'エ', label: '反語表現' }
+        ],
+        correct: ['ア'],
+        explanation: '係助詞「こそ」を受けて文末が已然形（「けれ」）で結ばれる古典文法の規則を「係り結びの法則」といいます。'
+      },
+      {
+        uid: 'q_13', subject: 'kokugo', ansNums: [13], points: 2, type: 'single',
+        sectionTitle: '問3 古典教養・『徒然草』（各2点）',
+        instruction: '次の文章（『徒然草』より）を読み、問いに答えよ。',
+        leadText: KOKUGO_LEAD_TEXT_02,
+        questionText: '(3) 「おのが身のほどを知らぬこそ、いと<u class="exam-underline">をこ</u>なれ」における「をこ」の現代語訳として最も適当なものを選べ。',
+        options: [
+          { key: 'ア', label: '愚かであること・ばかげていること' },
+          { key: 'イ', label: '誇らしいこと・立派であること' },
+          { key: 'ウ', label: '恐ろしいこと・不気味であること' },
+          { key: 'エ', label: '奥ゆかしいこと・上品であること' }
+        ],
+        correct: ['ア'],
+        explanation: '「自分の分際を知らないことこそ、たいそう愚かなことである」という意味で、古語の「をこ」は「愚かである・ばかげている」を表します。'
+      },
+      {
+        uid: 'q_14', subject: 'kokugo', ansNums: [14], points: 2, type: 'single',
+        sectionTitle: '問3 古典教養・『徒然草』（各2点）',
+        instruction: '次の文章（『徒然草』より）を読み、問いに答えよ。',
+        leadText: KOKUGO_LEAD_TEXT_02,
+        questionText: '(4) 冒頭の一節「心にうつりゆくよしなしごと」の「よしなしごと」の意味として最も適当なものを選べ。',
+        options: [
+          { key: 'ア', label: 'たわいもないこと・とりとめのないこと' },
+          { key: 'イ', label: '決して許されない重大な罪' },
+          { key: 'ウ', label: '誰にも知られていない秘密の計画' },
+          { key: 'エ', label: '世の中の役に立つ重要な教訓' }
+        ],
+        correct: ['ア'],
+        explanation: '「よしなしごと」は「理由や根拠のないこと、たわいもないこと」という意味です。'
+      },
+      {
+        uid: 'q_15', subject: 'kokugo', ansNums: [15], points: 2, type: 'single',
+        sectionTitle: '問3 古典教養・『徒然草』（各2点）',
+        instruction: '次の文章（『徒然草』より）を読み、問いに答えよ。',
+        leadText: KOKUGO_LEAD_TEXT_02,
+        questionText: '(5) 文末の「何事も、古き世ぞしたはしき。今様は、むげにいやしくこそなりゆくめれ」から読み取れる筆者の考えとして適当なものを選べ。',
+        options: [
+          { key: 'ア', label: '昔の時代を慕わしく思い、現代の風潮が品のないものになっていくことを嘆いている' },
+          { key: 'イ', label: '古い習慣をすべて捨て、新しい流行を積極的に取り入れるべきだと主張している' },
+          { key: 'ウ', label: '他人の欠点を厳しく批判し、自分の優位性を誇示しようとしている' },
+          { key: 'エ', label: '時代の変化には一切関心がなく、自然の美しさだけを求めている' }
+        ],
+        correct: ['ア'],
+        explanation: '「何事も昔の時代が慕わしい。当世風はむやみに品がなくなっていくようだ」と、古き良き時代を慕う筆者の姿勢が表れています。'
+      },
+
+      // ==================== 数学 (20点：1点×5 + 2点×5 + 5点×1) ====================
+      {
+        uid: 'q_16', subject: 'sugaku', ansNums: [16], points: 1, type: 'single',
+        sectionTitle: '問1 実用計算・基礎（各1点）',
+        instruction: '次の問題を解け。（※電卓の使用可）',
+        questionText: '(1) 税込価格が 3,300円 の商品がある。消費税率を 10% とするとき、この商品の税抜価格（本体価格）はいくらか選べ。',
+        options: [
+          { key: 'ア', label: '2,970円' },
+          { key: 'イ', label: '3,000円' },
+          { key: 'ウ', label: '3,030円' },
+          { key: 'エ', label: '3,200円' }
+        ],
+        correct: ['イ'],
+        explanation: '税込価格は税抜価格の 1.1倍 なので、3,300 ÷ 1.1 = 3,000円 です（3,300 × 0.9 = 2,970円 と計算しないよう注意が必要です）。'
+      },
+      {
+        uid: 'q_17', subject: 'sugaku', ansNums: [17], points: 1, type: 'single',
+        sectionTitle: '問1 実用計算・基礎（各1点）',
+        instruction: '次の問題を解け。（※電卓の使用可）',
+        questionText: '(2) 食塩水 200g の中に食塩が 16g 溶けているとき、この食塩水の濃度（質量パーセント濃度）は何%か。',
+        options: [
+          { key: 'ア', label: '4%' },
+          { key: 'イ', label: '8%' },
+          { key: 'ウ', label: '12%' },
+          { key: 'エ', label: '16%' }
+        ],
+        correct: ['イ'],
+        explanation: '濃度(%) ＝ (食塩の重さ ÷ 食塩水全体の重さ) × 100 ＝ (16 ÷ 200) × 100 ＝ 8% です。'
+      },
+      {
+        uid: 'q_18', subject: 'sugaku', ansNums: [18], points: 1, type: 'single',
+        sectionTitle: '問1 実用計算・基礎（各1点）',
+        instruction: '次の問題を解け。（※電卓の使用可）',
+        questionText: '(3) 2次方程式 x² − 7x + 12 = 0 の解として正しいものを選べ。',
+        options: [
+          { key: 'ア', label: 'x = 2, 6' },
+          { key: 'イ', label: 'x = 3, 4' },
+          { key: 'ウ', label: 'x = −3, −4' },
+          { key: 'エ', label: 'x = 1, 12' }
+        ],
+        correct: ['イ'],
+        explanation: '足して −7、掛けて +12 になる2数は −3 と −4 なので、(x − 3)(x − 4) = 0 より x = 3, 4 です。'
+      },
+      {
+        uid: 'q_19', subject: 'sugaku', ansNums: [19], points: 1, type: 'single',
+        sectionTitle: '問1 実用計算・基礎（各1点）',
+        instruction: '次の問題を解け。（※電卓の使用可）',
+        questionText: '(4) 1枚の硬貨を 3回 続けて投げるとき、3回ともすべて「表」が出る確率を選べ。',
+        options: [
+          { key: 'ア', label: '1/3' },
+          { key: 'イ', label: '1/6' },
+          { key: 'ウ', label: '1/8' },
+          { key: 'エ', label: '3/8' }
+        ],
+        correct: ['ウ'],
+        explanation: '1回ごとに表が出る確率は 1/2 なので、3回連続で表が出る確率は (1/2) × (1/2) × (1/2) = 1/8 です。'
+      },
+      {
+        uid: 'q_20', subject: 'sugaku', ansNums: [20], points: 1, type: 'single',
+        sectionTitle: '問1 実用計算・基礎（各1点）',
+        instruction: '次の問題を解け。（※電卓の使用可）',
+        questionText: '(5) りんご 3個 とみかん 2個 を買うと 640円、りんご 1個 とみかん 2個 を買うと 360円 である。りんご 1個 の値段はいくらか。',
+        options: [
+          { key: 'ア', label: '120円' },
+          { key: 'イ', label: '140円' },
+          { key: 'ウ', label: '160円' },
+          { key: 'エ', label: '180円' }
+        ],
+        correct: ['イ'],
+        explanation: '差をとると「りんご 2個分 ＝ 640 − 360 ＝ 280円」となるため、りんご 1個 は 280 ÷ 2 = 140円 です。'
+      },
+      {
+        uid: 'q_21', subject: 'sugaku', ansNums: [21], points: 2, type: 'single',
+        sectionTitle: '問2 数的処理・図形・データの活用（各2点）',
+        instruction: '次の問題を解け。（※電卓の使用可）',
+        questionText: '(1) 5人のテストの点数が「68点, 74点, 80点, 85点, 93点」であったとき、このデータの<strong>平均値</strong>と<strong>中央値（メジアン）</strong>の組み合わせとして正しいものを選べ。',
+        options: [
+          { key: 'ア', label: '平均値: 80点、中央値: 80点' },
+          { key: 'イ', label: '平均値: 78点、中央値: 80点' },
+          { key: 'ウ', label: '平均値: 80点、中央値: 85点' },
+          { key: 'エ', label: '平均値: 82点、中央値: 74点' }
+        ],
+        correct: ['ア'],
+        explanation: '合計は 68 + 74 + 80 + 85 + 93 = 400点なので平均値は 400 ÷ 5 = 80点。小さい順に並べたときの真ん中（3番目）の値である中央値も 80点 です。'
+      },
+      {
+        uid: 'q_22', subject: 'sugaku', ansNums: [22], points: 2, type: 'single',
+        sectionTitle: '問2 数的処理・図形・データの活用（各2点）',
+        instruction: '次の問題を解け。（※電卓の使用可）',
+        questionText: '(2) 底辺の長さが 8cm、斜辺の長さが 10cm の直角三角形がある。この直角三角形の<strong>面積</strong>は何 cm² か。',
+        options: [
+          { key: 'ア', label: '24 cm²' },
+          { key: 'イ', label: '30 cm²' },
+          { key: 'ウ', label: '40 cm²' },
+          { key: 'エ', label: '48 cm²' }
+        ],
+        correct: ['ア'],
+        explanation: '三平方の定理より高さは √(10² − 8²) = √36 = 6cm。よって面積は 底辺 8 × 高さ 6 ÷ 2 = 24 cm² です。'
+      },
+      {
+        uid: 'q_23_24', subject: 'sugaku', ansNums: [23, 24], points: 2, type: 'multi2',
+        sectionTitle: '問2 数的処理・図形・データの活用（各2点）',
+        instruction: '次の問題を解け。（※電卓の使用可）',
+        questionText: '(3) 次の計算式の答えが <strong>100</strong> になるものを<strong>2つ</strong>選べ。（順不同・完全解答で2点）',
+        options: [
+          { key: 'ア', label: '10²' },
+          { key: 'イ', label: '250 × 0.4' },
+          { key: 'ウ', label: '1,000 ÷ 20' },
+          { key: 'エ', label: '150 − 30 × 2' }
+        ],
+        correct: ['ア', 'イ'],
+        explanation: 'ア：10² = 100、イ：250 × 0.4 = 100、ウ：1,000 ÷ 20 = 50、エ：150 − 60 = 90。よって100になる「ア」と「イ」が正解です。'
+      },
+      {
+        uid: 'q_25', subject: 'sugaku', ansNums: [25], points: 2, type: 'single',
+        sectionTitle: '問2 数的処理・図形・データの活用（各2点）',
+        instruction: '次の問題を解け。（※電卓の使用可）',
+        questionText: '(4) 5人のメンバーから、代表 1人 と副代表 1人 を選ぶ方法は何通りあるか選べ。',
+        options: [
+          { key: 'ア', label: '10通り' },
+          { key: 'イ', label: '15通り' },
+          { key: 'ウ', label: '20通り' },
+          { key: 'エ', label: '25通り' }
+        ],
+        correct: ['ウ'],
+        explanation: '代表の選び方が5通り、そのそれぞれに対して副代表の選び方が残り4通りあるため、5 × 4 = 20通りになります。'
+      },
+      {
+        uid: 'q_26', subject: 'sugaku', ansNums: [26], points: 5, type: 'single',
+        sectionTitle: '問3 ビジネス損益計算（5点）',
+        instruction: '次の問題を解け。（※電卓の使用可）',
+        questionText: '(1) ある商品を原価の <strong>40% 増し</strong>の定価をつけたが、売れないため定価の <strong>20% 引き</strong>で販売したところ、1個あたりの利益が <strong>240円</strong> になった。この商品の<strong>原価</strong>はいくらか選べ。',
+        options: [
+          { key: 'ア', label: '1,200円' },
+          { key: 'イ', label: '1,500円' },
+          { key: 'ウ', label: '2,000円' },
+          { key: 'エ', label: '2,400円' }
+        ],
+        correct: ['ウ'],
+        explanation: '原価を 1 とすると、定価は 1 × 1.4 = 1.4。定価の20%引きの売価は 1.4 × 0.8 = 1.12 となり、原価の 12%（0.12）が利益になります。240円 ÷ 0.12 = 2,000円 が原価です。'
+      },
+
+      // ==================== 理科 (20点：共通1点×10 + 分野選択2点×5) ====================
+      {
+        uid: 'q_27', subject: 'rika', electiveBranch: null, ansNums: [27], points: 1, type: 'single',
+        sectionTitle: '【共通問題】問1 身近な科学・一般教養（各1点）',
+        instruction: '次の問題を解け。',
+        questionText: '(1) 塩素系漂白剤（次亜塩素酸ナトリウム）と酸性洗剤（塩酸など）を混ぜると発生し、吸い込むと大変危険な有毒気体はどれか。',
+        options: [
+          { key: 'ア', label: '塩素ガス' },
+          { key: 'イ', label: '水素ガス' },
+          { key: 'ウ', label: '窒素ガス' },
+          { key: 'エ', label: 'ヘリウムガス' }
+        ],
+        correct: ['ア'],
+        explanation: '「まぜるな危険」の表示で知られる通り、塩素系漂白剤と酸性の洗浄剤が反応すると有毒な「塩素ガス」が発生します。'
+      },
+      {
+        uid: 'q_28', subject: 'rika', electiveBranch: null, ansNums: [28], points: 1, type: 'single',
+        sectionTitle: '【共通問題】問1 身近な科学・一般教養（各1点）',
+        instruction: '次の問題を解け。',
+        questionText: '(2) 100V の家庭用コンセントに「消費電力 1,200W」のドライヤーをつないで動かしたとき、回路に流れる電流は何 A（アンペア）か。',
+        options: [
+          { key: 'ア', label: '1.2 A' },
+          { key: 'イ', label: '12 A' },
+          { key: 'ウ', label: '120 A' },
+          { key: 'エ', label: '1,200 A' }
+        ],
+        correct: ['イ'],
+        explanation: '電力(W) ＝ 電圧(V) × 電流(A) の関係より、電流 ＝ 1,200W ÷ 100V ＝ 12A です（ブレーカー容量を考える際にも役立つ実用知識です）。'
+      },
+      {
+        uid: 'q_29', subject: 'rika', electiveBranch: null, ansNums: [29], points: 1, type: 'single',
+        sectionTitle: '【共通問題】問1 身近な科学・一般教養（各1点）',
+        instruction: '次の問題を解け。',
+        questionText: '(3) 緊急地震速報の仕組みにも利用されている、地震発生時に最も速く伝わり「初期微動」を引き起こす波はどれか。',
+        options: [
+          { key: 'ア', label: 'P波' },
+          { key: 'イ', label: 'S波' },
+          { key: 'ウ', label: '表面波' },
+          { key: 'エ', label: '電磁波' }
+        ],
+        correct: ['ア'],
+        explanation: '伝わる速さが速く小さな揺れ（初期微動）を起こす「P波」を検知することで、大きな揺れ（S波・主要動）が来る前に緊急地震速報を発表できます。'
+      },
+      {
+        uid: 'q_30', subject: 'rika', electiveBranch: null, ansNums: [30], points: 1, type: 'single',
+        sectionTitle: '【共通問題】問1 身近な科学・一般教養（各1点）',
+        instruction: '次の問題を解け。',
+        questionText: '(4) ヒトの消化液のうち、デンプン・タンパク質・脂肪の3大栄養素すべてを分解する消化酵素を含むものはどれか。',
+        options: [
+          { key: 'ア', label: 'だ液' },
+          { key: 'イ', label: '胃液' },
+          { key: 'ウ', label: '胆汁' },
+          { key: 'エ', label: 'すい液' }
+        ],
+        correct: ['エ'],
+        explanation: 'すい臓から分泌される「すい液」には、アミラーゼ（デンプン分解）・トリプシン（タンパク質分解）・リパーゼ（脂肪分解）が含まれています。'
+      },
+      {
+        uid: 'q_31', subject: 'rika', electiveBranch: null, ansNums: [31], points: 1, type: 'single',
+        sectionTitle: '【共通問題】問1 身近な科学・一般教養（各1点）',
+        instruction: '次の問題を解け。',
+        questionText: '(5) 気圧配置において、北半球の「高気圧」の中心付近での風の吹き方として正しいものを選べ。',
+        options: [
+          { key: 'ア', label: '反時計回りに中心に向かって吹き込む' },
+          { key: 'イ', label: '時計回りに中心から外へ吹き出す' },
+          { key: 'ウ', label: '時計回りに中心に向かって吹き込む' },
+          { key: 'エ', label: '反時計回りに中心から外へ吹き出す' }
+        ],
+        correct: ['イ'],
+        explanation: '北半球では高気圧から「時計回りに外へ吹き出し」、低気圧へは「反時計回りに吹き込み」ます。'
+      },
+      {
+        uid: 'q_32', subject: 'rika', electiveBranch: null, ansNums: [32], points: 1, type: 'single',
+        sectionTitle: '【共通問題】問1 身近な科学・一般教養（各1点）',
+        instruction: '次の問題を解け。',
+        questionText: '(6) 金属の鉄が空気中の酸素や水分と結びついて「さび」ができる現象のように、物質が酸素と結びつく化学変化を何というか。',
+        options: [
+          { key: 'ア', label: '酸化' },
+          { key: 'イ', label: '還元' },
+          { key: 'ウ', label: '中和' },
+          { key: 'エ', label: '昇華' }
+        ],
+        correct: ['ア'],
+        explanation: '物質が酸素と化合する反応を「酸化」、逆に酸化物から酸素が奪われる反応を「還元」といいます。'
+      },
+      {
+        uid: 'q_33', subject: 'rika', electiveBranch: null, ansNums: [33], points: 1, type: 'single',
+        sectionTitle: '【共通問題】問1 身近な科学・一般教養（各1点）',
+        instruction: '次の問題を解け。',
+        questionText: '(7) 日本に四季の変化や昼夜の長さの違いが生じる最も主な理由はどれか。',
+        options: [
+          { key: 'ア', label: '地球の自転軸（地軸）が公転面に対して約23.4°傾いたまま公転しているから' },
+          { key: 'イ', label: '地球と太陽の距離が夏と冬で半分ほどに大きく変化するから' },
+          { key: 'ウ', label: '月の引力が季節ごとに強まったり弱まったりするから' },
+          { key: 'エ', label: '地球の自転速度が半年ごとに速くなったり遅くなったりするから' }
+        ],
+        correct: ['ア'],
+        explanation: '地軸が約23.4°傾いたまま太陽の周りを公転することで、太陽の南中高度や日照時間が変化し四季が生まれます。'
+      },
+      {
+        uid: 'q_34', subject: 'rika', electiveBranch: null, ansNums: [34], points: 1, type: 'single',
+        sectionTitle: '【共通問題】問1 身近な科学・一般教養（各1点）',
+        instruction: '次の問題を解け。',
+        questionText: '(8) 水溶液の性質を表す「pH（ピーエイチ）」の値について、<strong>中性</strong>を示す数値はどれか。',
+        options: [
+          { key: 'ア', label: 'pH 0' },
+          { key: 'イ', label: 'pH 5' },
+          { key: 'ウ', label: 'pH 7' },
+          { key: 'エ', label: 'pH 14' }
+        ],
+        correct: ['ウ'],
+        explanation: 'pH 7 が中性、7より小さいと酸性、7より大きいとアルカリ性です。'
+      },
+      {
+        uid: 'q_35', subject: 'rika', electiveBranch: null, ansNums: [35], points: 1, type: 'single',
+        sectionTitle: '【共通問題】問1 身近な科学・一般教養（各1点）',
+        instruction: '次の問題を解け。',
+        questionText: '(9) 植物の葉の気孔から水分が水蒸気となって空気中へ出ていく現象を何というか。',
+        options: [
+          { key: 'ア', label: '蒸散' },
+          { key: 'イ', label: '光合成' },
+          { key: 'ウ', label: '呼吸' },
+          { key: 'エ', label: '発芽' }
+        ],
+        correct: ['ア'],
+        explanation: '葉の気孔から水蒸気を放出する「蒸散」によって、根からの水の吸い上げが促進されます。'
+      },
+      {
+        uid: 'q_36', subject: 'rika', electiveBranch: null, ansNums: [36], points: 1, type: 'single',
+        sectionTitle: '【共通問題】問1 身近な科学・一般教養（各1点）',
+        instruction: '次の問題を解け。',
+        questionText: '(10) 太陽系にある惑星のうち、地球のすぐ外側を公転しており、探査機による調査も盛んな「赤い惑星」はどれか。',
+        options: [
+          { key: 'ア', label: '水星' },
+          { key: 'イ', label: '金星' },
+          { key: 'ウ', label: '火星' },
+          { key: 'エ', label: '木星' }
+        ],
+        correct: ['ウ'],
+        explanation: '太陽に近い順に「水・金・地・火・木・土・天・海」であり、地球のすぐ外側にある赤い惑星（酸化鉄を多く含む）は「火星」です。'
+      },
+      // 理科 分野選択 『37』
+      {
+        uid: 'q_37', subject: 'rika', electiveBranch: null, isElectiveSelector: true, ansNums: [37], points: 0, type: 'elective',
+        sectionTitle: '【分野選択】解答番号『37』（必須選択・配点なし）',
+        instruction: '問2は「生物」または「物理」のいずれか1分野を選択して解答してください。',
+        questionText: '解答する選択分野を選んでください。（選択すると下の問2『38』〜『42』が切り替わります）',
+        options: [
+          { key: 'bio', label: '生物を選択する' },
+          { key: 'phys', label: '物理を選択する' }
+        ],
+        correct: ['bio', 'phys'],
+        explanation: '分野選択欄です。「生物」または「物理」のいずれかを選択して問2に解答します。'
+      },
+      // 理科・生物 問2 (各2点)
+      {
+        uid: 'q_38_bio', subject: 'rika', electiveBranch: 'bio', ansNums: [38], points: 2, type: 'single',
+        sectionTitle: '【分野選択（生物）】問2（各2点）',
+        instruction: '次の問題を解け。',
+        questionText: '(1) ヒトの細胞の中にあり、酸素を使って栄養分を分解し、生命活動に必要なエネルギー（ATP）をつくり出す小器官はどれか。',
+        options: [
+          { key: 'ア', label: 'ミトコンドリア' },
+          { key: 'イ', label: '葉緑体' },
+          { key: 'ウ', label: '液胞' },
+          { key: 'エ', label: '細胞壁' }
+        ],
+        correct: ['ア'],
+        explanation: 'ミトコンドリアは「細胞のエネルギー工場」とも呼ばれ、好気呼吸によってエネルギー物質 ATP を合成します。'
+      },
+      {
+        uid: 'q_39_bio', subject: 'rika', electiveBranch: 'bio', ansNums: [39], points: 2, type: 'single',
+        sectionTitle: '【分野選択（生物）】問2（各2点）',
+        instruction: '次の問題を解け。',
+        questionText: '(2) 遺伝情報の本体である DNA の二重らせん構造において、必ず対になって結合する塩基の組み合わせはどれか。',
+        options: [
+          { key: 'ア', label: 'A（アデニン）と T（チミン）、G（グアニン）と C（シトシン）' },
+          { key: 'イ', label: 'A（アデニン）と G（グアニン）、T（チミン）と C（シトシン）' },
+          { key: 'ウ', label: 'A（アデニン）と C（シトシン）、G（グアニン）と T（チミン）' },
+          { key: 'エ', label: 'A（アデニン）と A（アデニン）、G（グアニン）と G（グアニン）' }
+        ],
+        correct: ['ア'],
+        explanation: 'DNA では A と T、G と C が決まったペア（塩基の相補性）をつくります。'
+      },
+      {
+        uid: 'q_40_bio', subject: 'rika', electiveBranch: 'bio', ansNums: [40], points: 2, type: 'single',
+        sectionTitle: '【分野選択（生物）】問2（各2点）',
+        instruction: '次の問題を解け。',
+        questionText: '(3) ヒトの血液成分のうち、全身へ酸素を運ぶ役割を持つ「ヘモグロビン」を含んでいる血球はどれか。',
+        options: [
+          { key: 'ア', label: '赤血球' },
+          { key: 'イ', label: '白血球' },
+          { key: 'ウ', label: '血小板' },
+          { key: 'エ', label: 'リンパ球' }
+        ],
+        correct: ['ア'],
+        explanation: '赤血球に含まれるヘモグロビン（鉄を含むタンパク質）が酸素と結びつき、肺から全身へ酸素を運びます。'
+      },
+      {
+        uid: 'q_41_bio', subject: 'rika', electiveBranch: 'bio', ansNums: [41], points: 2, type: 'single',
+        sectionTitle: '【分野選択（生物）】問2（各2点）',
+        instruction: '次の問題を解け。',
+        questionText: '(4) ワクチンの接種は、病原体に対する特定の「抗体」などをあらかじめ体内に作らせることで発症や重症化を防ぐ仕組みである。この仕組みを利用する免疫の働きを何というか。',
+        options: [
+          { key: 'ア', label: '獲得免疫（適応免疫）' },
+          { key: 'イ', label: '反射運動' },
+          { key: 'ウ', label: '浸透圧調節' },
+          { key: 'エ', label: '体細胞分裂' }
+        ],
+        correct: ['ア'],
+        explanation: '一度侵入した異物（抗原）を記憶し、次に同じ病原体が侵入した際に素早く強い攻撃を行う仕組みを「獲得免疫（適応免疫）」といいます。'
+      },
+      {
+        uid: 'q_42_bio', subject: 'rika', electiveBranch: 'bio', ansNums: [42], points: 2, type: 'single',
+        sectionTitle: '【分野選択（生物）】問2（各2点）',
+        instruction: '次の問題を解け。',
+        questionText: '(5) ヒトの体内環境を一定に保つ働き（ホメオスタシス）において、寒いときに体を震わせたり皮膚の血管を収縮させたりして体温を上げる働きをする神経系はどれか。',
+        options: [
+          { key: 'ア', label: '交感神経' },
+          { key: 'イ', label: '副交感神経' },
+          { key: 'ウ', label: '運動神経' },
+          { key: 'エ', label: '視神経' }
+        ],
+        correct: ['ア'],
+        explanation: '活動時や寒冷時などには自律神経のうち「交感神経」が優位になり、血管の収縮や心拍数増加などによって体温を維持します。'
+      },
+      // 理科・物理 問2 (各2点)
+      {
+        uid: 'q_38_phys', subject: 'rika', electiveBranch: 'phys', ansNums: [38], points: 2, type: 'single',
+        sectionTitle: '【分野選択（物理）】問2（各2点）',
+        instruction: '次の問題を解け。',
+        questionText: '(1) 自動車のシートベルトやエアバッグは、急ブレーキをかけたときに乗員が前のめりに飛び出そうとする性質から身を守るために設けられている。この性質を何というか。',
+        options: [
+          { key: 'ア', label: '慣性（慣性の法則）' },
+          { key: 'イ', label: '浮力（アルキメデスの原理）' },
+          { key: 'ウ', label: '屈折（スネルの法則）' },
+          { key: 'エ', label: '共鳴' }
+        ],
+        correct: ['ア'],
+        explanation: '動いている物体がそのまま動き続けようとする性質を「慣性」といいます。'
+      },
+      {
+        uid: 'q_39_phys', subject: 'rika', electiveBranch: 'phys', ansNums: [39], points: 2, type: 'single',
+        sectionTitle: '【分野選択（物理）】問2（各2点）',
+        instruction: '次の問題を解け。',
+        questionText: '(2) 摩擦や空気抵抗がない状態で、高い場所から静かに落とした物体が 2秒後 に到達する速さは約何 m/s か。（重力加速度を 9.8 m/s² とする）',
+        options: [
+          { key: 'ア', label: '9.8 m/s' },
+          { key: 'イ', label: '19.6 m/s' },
+          { key: 'ウ', label: '29.4 m/s' },
+          { key: 'エ', label: '39.2 m/s' }
+        ],
+        correct: ['イ'],
+        explanation: '自由落下では1秒ごとに速さが 9.8 m/s ずつ増えるため、2秒後は 9.8 × 2 = 19.6 m/s（時速約70km）に達します。'
+      },
+      {
+        uid: 'q_40_phys', subject: 'rika', electiveBranch: 'phys', ansNums: [40], points: 2, type: 'single',
+        sectionTitle: '【分野選択（物理）】問2（各2点）',
+        instruction: '次の問題を解け。',
+        questionText: '(3) 花火が光ってから 3秒後 にドンという音が聞こえた。音速を 340 m/s とするとき、花火が打ち上がった場所までの距離は約何 m か。',
+        options: [
+          { key: 'ア', label: '340 m' },
+          { key: 'イ', label: '680 m' },
+          { key: 'ウ', label: '1,020 m' },
+          { key: 'エ', label: '1,360 m' }
+        ],
+        correct: ['ウ'],
+        explanation: '光の速さは非常に速いため瞬間的に届くと考えると、音の進んだ距離は 340 m/s × 3秒 ＝ 1,020 m（約1km）です。'
+      },
+      {
+        uid: 'q_41_phys', subject: 'rika', electiveBranch: 'phys', ansNums: [41], points: 2, type: 'single',
+        sectionTitle: '【分野選択（物理）】問2（各2点）',
+        instruction: '次の問題を解け。',
+        questionText: '(4) 発電所から家庭や工場へ電気を送る際、送電線で失われる電力（送電ロス）を小さくするために行われている工夫はどれか。',
+        options: [
+          { key: 'ア', label: '変圧器を使って「高い電圧」にしてから送電する' },
+          { key: 'イ', label: '変圧器を使って「低い電圧」にしてから送電する' },
+          { key: 'ウ', label: '送電線に流れる電流をできるだけ大きくする' },
+          { key: 'エ', label: '直流電流ではなく電池の化学エネルギーで送る' }
+        ],
+        correct: ['ア'],
+        explanation: '同じ電力を送る場合、電圧を10倍にすると電流は1/10になり、送電線での発熱ロス（I²R）を1/100に減らせるため、超高圧で送電しています。'
+      },
+      {
+        uid: 'q_42_phys', subject: 'rika', electiveBranch: 'phys', ansNums: [42], points: 2, type: 'single',
+        sectionTitle: '【分野選択（物理）】問2（各2点）',
+        instruction: '次の問題を解け。',
+        questionText: '(5) IHクッキングヒーターやワイヤレス充電にも応用されている、コイルの周囲の磁界を変化させることで電流を生み出す現象を何というか。',
+        options: [
+          { key: 'ア', label: '電磁誘導' },
+          { key: 'イ', label: '静電気放電' },
+          { key: 'ウ', label: '光の全反射' },
+          { key: 'エ', label: '熱膨張' }
+        ],
+        correct: ['ア'],
+        explanation: '磁界の変化によってコイルに誘導起電力（誘導電流）が生じる現象を「電磁誘導」といいます。'
+      },
+
+      // ==================== 社会 (20点：共通1点×10 + 分野選択2点×5) ====================
+      {
+        uid: 'q_43', subject: 'shakai', electiveBranch: null, ansNums: [43], points: 1, type: 'single',
+        sectionTitle: '【共通問題】問1 現代社会・経済・地理（各1点）',
+        instruction: '次の問題を解け。',
+        questionText: '(1) 衆議院が内閣に対して「内閣不信任決議案」を可決した場合、内閣が10日以内にとらなければならない対応として正しいものはどれか。',
+        options: [
+          { key: 'ア', label: '衆議院を解散するか、内閣総辞職をする' },
+          { key: 'イ', label: '参議院を解散して総選挙を行う' },
+          { key: 'ウ', label: '最高裁判所に決議の取り消しを命じる' },
+          { key: 'エ', label: '予算案を廃案にして1年間休会する' }
+        ],
+        correct: ['ア'],
+        explanation: '憲法69条により、衆議院で不信任決議案が可決された場合、内閣は10日以内に「衆議院解散」か「総辞職」のどちらかを選ばなければなりません。'
+      },
+      {
+        uid: 'q_44', subject: 'shakai', electiveBranch: null, ansNums: [44], points: 1, type: 'single',
+        sectionTitle: '【共通問題】問1 現代社会・経済・地理（各1点）',
+        instruction: '次の問題を解け。',
+        questionText: '(2) 経済ニュースなどで使われる「円安」とは、外国為替市場においてどのような状態になることを指すか。',
+        options: [
+          { key: 'ア', label: '1ドル＝100円 だったのが、1ドル＝150円 になること' },
+          { key: 'イ', label: '1ドル＝150円 だったのが、1ドル＝100円 になること' },
+          { key: 'ウ', label: '日本国内のすべての商品の値段が半額になること' },
+          { key: 'エ', label: '日本銀行が新しい硬貨の発行を停止すること' }
+        ],
+        correct: ['ア'],
+        explanation: '1ドルを買うために必要な円が100円から150円へ増える（＝円の価値が相対的に下がる）状態が「円安・ドル高」です。'
+      },
+      {
+        uid: 'q_45', subject: 'shakai', electiveBranch: null, ansNums: [45], points: 1, type: 'single',
+        sectionTitle: '【共通問題】問1 現代社会・経済・地理（各1点）',
+        instruction: '次の問題を解け。',
+        questionText: '(3) 景気が停滞しているにもかかわらず、物価の上昇（インフレーション）が同時に進行してしまう経済現象を何というか。',
+        options: [
+          { key: 'ア', label: 'デフレーション' },
+          { key: 'イ', label: 'スタグフレーション' },
+          { key: 'ウ', label: 'デノミネーション' },
+          { key: 'エ', label: 'マイナス金利政策' }
+        ],
+        correct: ['イ'],
+        explanation: '景気停滞（stagnation）と物価上昇（inflation）が同時に起こる現象を「スタグフレーション」といいます。'
+      },
+      {
+        uid: 'q_46', subject: 'shakai', electiveBranch: null, ansNums: [46], points: 1, type: 'single',
+        sectionTitle: '【共通問題】問1 現代社会・経済・地理（各1点）',
+        instruction: '次の問題を解け。',
+        questionText: '(4) 日本標準時子午線（東経135度）が通っており、「時のまち」として知られる兵庫県内の都市はどこか。',
+        options: [
+          { key: 'ア', label: '姫路市' },
+          { key: 'イ', label: '明石市' },
+          { key: 'ウ', label: '西宮市' },
+          { key: 'エ', label: '豊岡市' }
+        ],
+        correct: ['イ'],
+        explanation: '東経135度子午線は兵庫県「明石市」を通過しており、ここを基準に日本の標準時（JST）が定められています。'
+      },
+      {
+        uid: 'q_47', subject: 'shakai', electiveBranch: null, ansNums: [47], points: 1, type: 'single',
+        sectionTitle: '【共通問題】問1 現代社会・経済・地理（各1点）',
+        instruction: '次の問題を解け。',
+        questionText: '(5) 国際連合の安全保障理事会において、「拒否権」を持つ5つの常任理事国の組み合わせとして正しいものはどれか。',
+        options: [
+          { key: 'ア', label: 'アメリカ・イギリス・フランス・ロシア・中国' },
+          { key: 'イ', label: 'アメリカ・日本・ドイツ・イギリス・フランス' },
+          { key: 'ウ', label: 'アメリカ・ロシア・中国・インド・ブラジル' },
+          { key: 'エ', label: 'イギリス・フランス・ドイツ・イタリア・カナダ' }
+        ],
+        correct: ['ア'],
+        explanation: '常任理事国（P5）はアメリカ・イギリス・フランス・ロシア・中国の5か国です。'
+      },
+      {
+        uid: 'q_48', subject: 'shakai', electiveBranch: null, ansNums: [48], points: 1, type: 'single',
+        sectionTitle: '【共通問題】問1 現代社会・経済・地理（各1点）',
+        instruction: '次の問題を解け。',
+        questionText: '(6) 日本の税金のうち、納税者と実際に税金を負担する人が異なる「間接税」に分類されるものはどれか。',
+        options: [
+          { key: 'ア', label: '所得税' },
+          { key: 'イ', label: '住民税' },
+          { key: 'ウ', label: '消費税' },
+          { key: 'エ', label: '法人税' }
+        ],
+        correct: ['ウ'],
+        explanation: '消費税は消費者が負担し、事業者が国や自治体に納める「間接税」です（所得税・住民税・法人税は直接税）。'
+      },
+      {
+        uid: 'q_49', subject: 'shakai', electiveBranch: null, ansNums: [49], points: 1, type: 'single',
+        sectionTitle: '【共通問題】問1 現代社会・経済・地理（各1点）',
+        instruction: '次の問題を解け。',
+        questionText: '(7) 日本銀行が行う金融政策のうち、好況時に市場の通貨量を減らして景気の過熱やインフレを抑えるために行う操作はどれか。',
+        options: [
+          { key: 'ア', label: '買いオペレーション（国債の買い入れ）' },
+          { key: 'イ', label: '売りオペレーション（国債の売却）' },
+          { key: 'ウ', label: '預金準備率の引き下げ' },
+          { key: 'エ', label: '政策金利のゼロ引き下げ' }
+        ],
+        correct: ['イ'],
+        explanation: '日銀が保有する国債を市中銀行へ売却（売りオペレーション）することで、市場から資金を回収し通貨量を減らします。'
+      },
+      {
+        uid: 'q_50', subject: 'shakai', electiveBranch: null, ansNums: [50], points: 1, type: 'single',
+        sectionTitle: '【共通問題】問1 現代社会・経済・地理（各1点）',
+        instruction: '次の問題を解け。',
+        questionText: '(8) 地球温暖化対策の国際枠組みで、産業革命前からの気温上昇を 1.5℃〜2℃未満 に抑える目標を掲げた2015年採択の協定はどれか。',
+        options: [
+          { key: 'ア', label: '京都議定書' },
+          { key: 'イ', label: 'パリ協定' },
+          { key: 'ウ', label: 'ワシントン条約' },
+          { key: 'エ', label: 'ラムサール条約' }
+        ],
+        correct: ['イ'],
+        explanation: '2015年に採択された「パリ協定」では、先進国・途上国を問わずすべての参加国が削減目標を提出する枠組みとなりました。'
+      },
+      {
+        uid: 'q_51', subject: 'shakai', electiveBranch: null, ansNums: [51], points: 1, type: 'single',
+        sectionTitle: '【共通問題】問1 現代社会・経済・地理（各1点）',
+        instruction: '次の問題を解け。',
+        questionText: '(9) 日本の選挙制度において、衆議院議員総選挙（小選挙区比例代表並立制）に投票できる年齢は何歳以上か。',
+        options: [
+          { key: 'ア', label: '満16歳以上' },
+          { key: 'イ', label: '満18歳以上' },
+          { key: 'ウ', label: '満20歳以上' },
+          { key: 'エ', label: '満25歳以上' }
+        ],
+        correct: ['イ'],
+        explanation: '公職選挙法の改正により選挙権年齢は「満18歳以上」に引き下げられています（衆議院議員の被選挙権は満25歳以上）。'
+      },
+      {
+        uid: 'q_52', subject: 'shakai', electiveBranch: null, ansNums: [52], points: 1, type: 'single',
+        sectionTitle: '【共通問題】問1 現代社会・経済・地理（各1点）',
+        instruction: '次の問題を解け。',
+        questionText: '(10) 日本の社会保障制度を構成する4つの柱として正しい組み合わせはどれか。',
+        options: [
+          { key: 'ア', label: '社会保険・公的扶助・社会福祉・公衆衛生' },
+          { key: 'イ', label: '年金保険・生命保険・自動車保険・火災保険' },
+          { key: 'ウ', label: '義務教育・職業訓練・最低賃金・労働組合' },
+          { key: 'エ', label: '直接税・間接税・地方交付税・国庫支出金' }
+        ],
+        correct: ['ア'],
+        explanation: '日本の社会保障は「社会保険（医療・年金・介護など）」「公的扶助（生活保護）」「社会福祉」「公衆衛生」の4本柱で成り立っています。'
+      },
+      // 社会 分野選択 『53』
+      {
+        uid: 'q_53', subject: 'shakai', electiveBranch: null, isElectiveSelector: true, ansNums: [53], points: 0, type: 'elective',
+        sectionTitle: '【分野選択】解答番号『53』（必須選択・配点なし）',
+        instruction: '問2は「世界史」または「日本史」のいずれか1分野を選択して解答してください。',
+        questionText: '解答する選択分野を選んでください。（選択すると下の問2『54』〜『58』が切り替わります）',
+        options: [
+          { key: 'world', label: '世界史を選択する' },
+          { key: 'japan', label: '日本史を選択する' }
+        ],
+        correct: ['world', 'japan'],
+        explanation: '分野選択欄です。「世界史」または「日本史」のいずれかを選択して問2に解答します。'
+      },
+      // 社会・世界史 問2 (各2点)
+      {
+        uid: 'q_54_world', subject: 'shakai', electiveBranch: 'world', ansNums: [54], points: 2, type: 'single',
+        sectionTitle: '【分野選択（世界史）】問2（各2点）',
+        instruction: '次の問題を解け。',
+        questionText: '(1) 古代メソポタミアのハンムラビ王が編纂した「ハンムラビ法典」に記されている、有名な法原則の一節はどれか。',
+        options: [
+          { key: 'ア', label: '「目には目を、歯には歯を」' },
+          { key: 'イ', label: '「汝自身を知れ」' },
+          { key: 'ウ', label: '「すべての道はローマに通ず」' },
+          { key: 'エ', label: '「人民の、人民による、人民のための政治」' }
+        ],
+        correct: ['ア'],
+        explanation: 'ハンムラビ法典には、受けた被害と同等の罰を科す（過剰な報復を制限する）同害報復の原則が記されています。'
+      },
+      {
+        uid: 'q_55_world', subject: 'shakai', electiveBranch: 'world', ansNums: [55], points: 2, type: 'single',
+        sectionTitle: '【分野選択（世界史）】問2（各2点）',
+        instruction: '次の問題を解け。',
+        questionText: '(2) 1517年、ローマ教皇庁による免罪符（贖宥状）の販売を批判して『九十五か条の論題』を発表し、宗教改革を始めたドイツの神学者は誰か。',
+        options: [
+          { key: 'ア', label: 'マルティン・ルター' },
+          { key: 'イ', label: 'ジャン・カルヴァン' },
+          { key: 'ウ', label: 'コロンブス' },
+          { key: 'エ', label: 'ナポレオン' }
+        ],
+        correct: ['ア'],
+        explanation: 'マルティン・ルターによる宗教改革は、プロテスタント誕生やその後のヨーロッパ社会に大きな影響を与えました。'
+      },
+      {
+        uid: 'q_56_world', subject: 'shakai', electiveBranch: 'world', ansNums: [56], points: 2, type: 'single',
+        sectionTitle: '【分野選択（世界史）】問2（各2点）',
+        instruction: '次の問題を解け。',
+        questionText: '(3) 1789年のフランス革命において採択され、基本的人権・国民主権・所有権の不可侵などを宣言した歴史的文書はどれか。',
+        options: [
+          { key: 'ア', label: 'フランス人権宣言' },
+          { key: 'イ', label: '権利章典' },
+          { key: 'ウ', label: 'マグナ・カルタ（大憲章）' },
+          { key: 'エ', label: 'ポツダム宣言' }
+        ],
+        correct: ['ア'],
+        explanation: '1789年8月にフランス国民議会で採択された「フランス人権宣言」は、近代民主主義の基礎となった重要文書です。'
+      },
+      {
+        uid: 'q_57_world', subject: 'shakai', electiveBranch: 'world', ansNums: [57], points: 2, type: 'single',
+        sectionTitle: '【分野選択（世界史）】問2（各2点）',
+        instruction: '次の問題を解け。',
+        questionText: '(4) 1929年の世界恐慌に際し、アメリカ大統領フランクリン・ローズヴェルトが公共事業による雇用創出を目指して実施した経済政策はどれか。',
+        options: [
+          { key: 'ア', label: 'ニューディール政策' },
+          { key: 'イ', label: 'ネップ（新経済政策）' },
+          { key: 'ウ', label: 'ペレストロイカ' },
+          { key: 'エ', label: 'マーシャル・プラン' }
+        ],
+        correct: ['ア'],
+        explanation: 'ダム建設（TVA）などの大規模公共事業によって失業者を雇用し購買力を回復させた「ニューディール政策」です。'
+      },
+      {
+        uid: 'q_58_world', subject: 'shakai', electiveBranch: 'world', ansNums: [58], points: 2, type: 'single',
+        sectionTitle: '【分野選択（世界史）】問2（各2点）',
+        instruction: '次の問題を解け。',
+        questionText: '(5) 1989年11月に東西冷戦の象徴であった「ベルリンの壁」が崩壊した翌年（1990年）に実現した歴史的出来事はどれか。',
+        options: [
+          { key: 'ア', label: '東西ドイツの再統一' },
+          { key: 'イ', label: 'キューバ危機の発生' },
+          { key: 'ウ', label: '国際連盟の設立' },
+          { key: 'エ', label: '第一次世界大戦の終結' }
+        ],
+        correct: ['ア'],
+        explanation: '1989年のベルリンの壁崩壊を経て、1990年10月に東西ドイツ統一が実現しました。'
+      },
+      // 社会・日本史 問2 (各2点)
+      {
+        uid: 'q_54_japan', subject: 'shakai', electiveBranch: 'japan', ansNums: [54], points: 2, type: 'single',
+        sectionTitle: '【分野選択（日本史）】問2（各2点）',
+        instruction: '次の問題を解け。',
+        questionText: '(1) 743年に聖武天皇が発布し、新しく開墾した土地の永久私有を認めたことで、その後の「荘園」拡大のきっかけとなった法令はどれか。',
+        options: [
+          { key: 'ア', label: '墾田永年私財法' },
+          { key: 'イ', label: '三世一身の法' },
+          { key: 'ウ', label: '班田収授法' },
+          { key: 'エ', label: '楽市・楽座令' }
+        ],
+        correct: ['ア'],
+        explanation: '開墾意欲を高めるために743年に出された「墾田永年私財法」により、貴族や寺社による私有地（荘園）が広がりました。'
+      },
+      {
+        uid: 'q_55_japan', subject: 'shakai', electiveBranch: 'japan', ansNums: [55], points: 2, type: 'single',
+        sectionTitle: '【分野選択（日本史）】問2（各2点）',
+        instruction: '次の問題を解け。',
+        questionText: '(2) 1232年に鎌倉幕府の執権・北条泰時が制定し、御家人どうしの裁判の基準や武士社会の道徳をまとめた最初の武家法はどれか。',
+        options: [
+          { key: 'ア', label: '御成敗式目（貞永式目）' },
+          { key: 'イ', label: '建武式目' },
+          { key: 'ウ', label: '武家諸法度' },
+          { key: 'エ', label: '十七条の憲法' }
+        ],
+        correct: ['ア'],
+        explanation: '武士社会の慣習や道理に基づいて公平な裁判を行うために定められた全51か条の「御成敗式目」です。'
+      },
+      {
+        uid: 'q_56_japan', subject: 'shakai', electiveBranch: 'japan', ansNums: [56], points: 2, type: 'single',
+        sectionTitle: '【分野選択（日本史）】問2（各2点）',
+        instruction: '次の問題を解け。',
+        questionText: '(3) 1575年の長篠の戦いにおいて、織田信長・徳川家康の連合軍が大量の鉄砲と馬防柵を用いて破った戦国大名は誰か。',
+        options: [
+          { key: 'ア', label: '武田勝頼' },
+          { key: 'イ', label: '今川義元' },
+          { key: 'ウ', label: '上杉謙信' },
+          { key: 'エ', label: '毛利輝元' }
+        ],
+        correct: ['ア'],
+        explanation: '武田信玄の後を継いだ「武田勝頼」率いる騎馬隊を、織田・徳川連合軍が鉄砲隊の連携によって破りました。'
+      },
+      {
+        uid: 'q_57_japan', subject: 'shakai', electiveBranch: 'japan', ansNums: [57], points: 2, type: 'single',
+        sectionTitle: '【分野選択（日本史）】問2（各2点）',
+        instruction: '次の問題を解け。',
+        questionText: '(4) 江戸時代の三大改革のうち、8代将軍・徳川吉宗が行い、庶民の意見を聞く「目安箱」の設置や新田開発を進めた改革はどれか。',
+        options: [
+          { key: 'ア', label: '享保の改革' },
+          { key: 'イ', label: '寛政の改革' },
+          { key: 'ウ', label: '天保の改革' },
+          { key: 'エ', label: '大化の改新' }
+        ],
+        correct: ['ア'],
+        explanation: '徳川吉宗の「享保の改革」、松平定信の「寛政の改革」、水野忠邦の「天保の改革」が江戸の三大改革です。'
+      },
+      {
+        uid: 'q_58_japan', subject: 'shakai', electiveBranch: 'japan', ansNums: [58], points: 2, type: 'single',
+        sectionTitle: '【分野選択（日本史）】問2（各2点）',
+        instruction: '次の問題を解け。',
+        questionText: '(5) 1889年（明治22年）に大日本帝国憲法が発布された翌年、日本初の総選挙を経て帝国議会が開設されたのは西暦何年か。',
+        options: [
+          { key: 'ア', label: '1885年' },
+          { key: 'イ', label: '1890年' },
+          { key: 'ウ', label: '1894年' },
+          { key: 'エ', label: '1904年' }
+        ],
+        correct: ['イ'],
+        explanation: '1889年の憲法発布の翌年、1890年7月に第1回衆議院議員総選挙が行われ、同年11月に第1回帝国議会が開かれました。'
+      },
+
+      // ==================== 英語 (20点：各2点×10問) ====================
+      {
+        uid: 'q_59', subject: 'eigo', ansNums: [59], points: 2, type: 'single',
+        sectionTitle: '問1 実用英文法（各2点）',
+        instruction: '次の空所に入る最も適当な英語を選べ。',
+        questionText: '(1) If it ( &nbsp;&nbsp;&nbsp;&nbsp; ) tomorrow, we will cancel the outdoor event.',
+        subNote: '訳）もし明日雨が降ったら、私たちは屋外イベントを中止します。',
+        options: [
+          { key: 'ア', label: 'rains' },
+          { key: 'イ', label: 'will rain' },
+          { key: 'ウ', label: 'rained' },
+          { key: 'エ', label: 'is raining' }
+        ],
+        correct: ['ア'],
+        explanation: '「もし〜なら（If〜）」を表す条件の副詞節の中では、未来のことであっても現在形を使うため、rains が正解です。'
+      },
+      {
+        uid: 'q_60', subject: 'eigo', ansNums: [60], points: 2, type: 'single',
+        sectionTitle: '問1 実用英文法（各2点）',
+        instruction: '次の空所に入る最も適当な英語を選べ。',
+        questionText: '(2) This report was ( &nbsp;&nbsp;&nbsp;&nbsp; ) by our project team.',
+        subNote: '訳）この報告書は私たちのプロジェクトチームによって作成されました。',
+        options: [
+          { key: 'ア', label: 'write' },
+          { key: 'イ', label: 'wrote' },
+          { key: 'ウ', label: 'written' },
+          { key: 'エ', label: 'writing' }
+        ],
+        correct: ['ウ'],
+        explanation: '受動態（be動詞 + 過去分詞）の文なので、write の過去分詞形である written を選びます。'
+      },
+      {
+        uid: 'q_61', subject: 'eigo', ansNums: [61], points: 2, type: 'single',
+        sectionTitle: '問1 実用英文法（各2点）',
+        instruction: '次の空所に入る最も適当な英語を選べ。',
+        questionText: '(3) Look at the woman ( &nbsp;&nbsp;&nbsp;&nbsp; ) is speaking on the stage.',
+        subNote: '訳）ステージの上でスピーチをしている女性を見てください。',
+        options: [
+          { key: 'ア', label: 'which' },
+          { key: 'イ', label: 'whom' },
+          { key: 'ウ', label: 'whose' },
+          { key: 'エ', label: 'who' }
+        ],
+        correct: ['エ'],
+        explanation: '先行詞が「人（the woman）」で、後ろの節の主語の働きをする関係代名詞なので who が入ります。'
+      },
+      {
+        uid: 'q_62', subject: 'eigo', ansNums: [62], points: 2, type: 'single',
+        sectionTitle: '問1 実用英文法（各2点）',
+        instruction: '次の空所に入る最も適当な英語を選べ。',
+        questionText: '(4) Thank you for ( &nbsp;&nbsp;&nbsp;&nbsp; ) me with this task.',
+        subNote: '訳）この仕事を手伝ってくれてありがとうございます。',
+        options: [
+          { key: 'ア', label: 'help' },
+          { key: 'イ', label: 'helped' },
+          { key: 'ウ', label: 'helping' },
+          { key: 'エ', label: 'to help' }
+        ],
+        correct: ['ウ'],
+        explanation: '前置詞（for）の直後に動詞を置く場合は動名詞（-ing形）にする必要があるため helping が正解です。'
+      },
+      {
+        uid: 'q_63', subject: 'eigo', ansNums: [63], points: 2, type: 'single',
+        sectionTitle: '問1 実用英文法（各2点）',
+        instruction: '次の空所に入る最も適当な英語を選べ。',
+        questionText: '(5) Mt. Fuji is ( &nbsp;&nbsp;&nbsp;&nbsp; ) than any other mountain in Japan.',
+        subNote: '訳）富士山は日本の他のどの山よりも高い。',
+        options: [
+          { key: 'ア', label: 'high' },
+          { key: 'イ', label: 'higher' },
+          { key: 'ウ', label: 'highest' },
+          { key: 'エ', label: 'more high' }
+        ],
+        correct: ['イ'],
+        explanation: '「比較級 + than any other + 単数名詞」で「他のどの〜よりも…だ」を表す頻出構文です。'
+      },
+      {
+        uid: 'q_64', subject: 'eigo', ansNums: [64], points: 2, type: 'single',
+        sectionTitle: '問2 日常・ビジネス英単語（各2点）',
+        instruction: '次の英単語・熟語の意味として最も適当なものを選べ。',
+        questionText: '(1) environment',
+        options: [
+          { key: 'ア', label: '実験' },
+          { key: 'イ', label: '環境' },
+          { key: 'ウ', label: '政府' },
+          { key: 'エ', label: '娯楽' }
+        ],
+        correct: ['イ'],
+        explanation: 'environment は「環境（自然環境や職場環境など）」を意味する重要単語です。'
+      },
+      {
+        uid: 'q_65', subject: 'eigo', ansNums: [65], points: 2, type: 'single',
+        sectionTitle: '問2 日常・ビジネス英単語（各2点）',
+        instruction: '次の英単語・熟語の意味として最も適当なものを選べ。',
+        questionText: '(2) achieve',
+        options: [
+          { key: 'ア', label: '〜を達成する・成し遂げる' },
+          { key: 'イ', label: '〜を避難させる' },
+          { key: 'ウ', label: '〜を嘆く' },
+          { key: 'エ', label: '〜を延期する' }
+        ],
+        correct: ['ア'],
+        explanation: 'achieve は目標や計画を「達成する、成し遂げる」を意味します（名詞形は achievement）。'
+      },
+      {
+        uid: 'q_66', subject: 'eigo', ansNums: [66], points: 2, type: 'single',
+        sectionTitle: '問2 日常・ビジネス英単語（各2点）',
+        instruction: '次の英単語・熟語の意味として最も適当なものを選べ。',
+        questionText: '(3) look forward to 〜ing',
+        options: [
+          { key: 'ア', label: '〜することを振り返る' },
+          { key: 'イ', label: '〜するのを楽しみに待つ' },
+          { key: 'ウ', label: '〜を調査する' },
+          { key: 'エ', label: '〜を見下す' }
+        ],
+        correct: ['イ'],
+        explanation: 'ビジネスメールでも定番の「〜するのを楽しみに待つ」という意味の熟語です。'
+      },
+      {
+        uid: 'q_67', subject: 'eigo', ansNums: [67], points: 2, type: 'single',
+        sectionTitle: '問2 日常・ビジネス英単語（各2点）',
+        instruction: '次の英単語・熟語の意味として最も適当なものを選べ。',
+        questionText: '(4) schedule / postpone（このうち「postpone」の意味を選べ）',
+        options: [
+          { key: 'ア', label: '〜を前倒しする' },
+          { key: 'イ', label: '〜を延期する' },
+          { key: 'ウ', label: '〜を承認する' },
+          { key: 'エ', label: '〜をキャンセルする' }
+        ],
+        correct: ['イ'],
+        explanation: 'postpone は会議や予定などを「延期する（先延ばしにする）」を意味するビジネス頻出動詞です。'
+      },
+      {
+        uid: 'q_68', subject: 'eigo', ansNums: [68], points: 2, type: 'single',
+        sectionTitle: '問2 日常・ビジネス英単語（各2点）',
+        instruction: '次の英文の訳として最も適当なものを選べ。',
+        questionText: '(5) Although it was raining hard, they went out for a walk.',
+        options: [
+          { key: 'ア', label: '激しく雨が降っていたので、彼らは散歩に出かけなかった。' },
+          { key: 'イ', label: '激しく雨が降っていたけれども、彼らは散歩に出かけた。' },
+          { key: 'ウ', label: 'もし激しく雨が降れば、彼らは散歩に出かけるだろう。' },
+          { key: 'エ', label: '激しく雨が降り始めるまで、彼らは散歩をしていた。' }
+        ],
+        correct: ['イ'],
+        explanation: '接続詞 Although 〜 は「〜だけれども（譲歩）」を表すため、雨が降っていたにもかかわらず散歩に出かけたという意味になります。'
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    let state = {
+      candidateName: '受験者',
+      selectedDurationMin: 90,
+      remainingSeconds: 90 * 60,
+      timerInterval: null,
+      timerHidden: false,
+      fontSizeLevel: 0,
+      startTimeTimestamp: null,
+      endTimeTimestamp: null,
+      currentSubject: 'kokugo',
+      currentUid: 'q_1',
+      electives: {
+        rika: null,
+        shakai: null
+      },
+      answers: {},
+      flags: {},
+      isSubmitted: false,
+      helpTab: 1,
+      tutorial: {
+        step: 1,
+        completed: false,
+        practiceAnswers: { p1: [], p2: [], p3: [] },
+        practiceFlags: { p1: false, p2: false, p3: false },
+        practiceElective: 'bio'
+      }
+    };
+
+    // =========================================================================
+    // 3. HELPER FUNCTIONS
+    // =========================================================================
+    function selectDuration(minutes) {
+      state.selectedDurationMin = minutes;
+      [60, 90, 120, 0].forEach(m => {
+        const btn = document.getElementById(`dur-btn-${m}`);
+        if (!btn) return;
+        const titleEl = btn.querySelector('div:first-child');
+        const subEl = btn.querySelector('div:last-child');
+        if (m === minutes) {
+          btn.className = 'dur-btn border-2 border-blue-600 bg-blue-50 rounded-lg p-3 text-center transition focus:outline-none';
+          if (titleEl) titleEl.className = 'text-base sm:text-lg font-bold text-blue-700';
+          if (subEl) subEl.className = 'text-[11px] text-blue-600 font-medium mt-0.5';
+        } else {
+          btn.className = 'dur-btn border-2 border-slate-200 rounded-lg p-3 text-center transition hover:border-blue-400 focus:outline-none';
+          if (titleEl) titleEl.className = 'text-base sm:text-lg font-bold text-slate-800';
+          if (subEl) subEl.className = 'text-[11px] text-slate-500 mt-0.5';
+        }
+      });
+    }
+
+    function captureCandidateName() {
+      const input = document.getElementById('input-candidate-name');
+      const val = input ? input.value.trim() : '';
+      state.candidateName = val || '受験者';
+    }
+
+    function getActiveQuestionsForSubject(subjId) {
+      return QUESTION_BANK.filter(q => {
+        if (q.subject !== subjId) return false;
+        if (!q.electiveBranch) return true;
+        if (subjId === 'rika') return state.electives.rika === q.electiveBranch;
+        if (subjId === 'shakai') return state.electives.shakai === q.electiveBranch;
+        return false;
+      });
+    }
+
+    function getAllActiveQuestions() {
+      let all = [];
+      SUBJECTS.forEach(s => {
+        all = all.concat(getActiveQuestionsForSubject(s.id));
+      });
+      return all;
+    }
+
+    function isQuestionAnswered(q) {
+      if (q.isElectiveSelector) {
+        return q.subject === 'rika' ? !!state.electives.rika : !!state.electives.shakai;
+      }
+      const ans = state.answers[q.uid] || [];
+      if (q.type === 'multi2') return ans.length === 2;
+      return ans.length >= 1;
+    }
+
+    function toggleFontSize() {
+      state.fontSizeLevel = (state.fontSizeLevel + 1) % 3;
+      document.body.classList.remove('font-large', 'font-xlarge');
+      const lbl = document.getElementById('font-size-label');
+      if (state.fontSizeLevel === 1) {
+        document.body.classList.add('font-large');
+        if (lbl) lbl.textContent = '文字:大';
+      } else if (state.fontSizeLevel === 2) {
+        document.body.classList.add('font-xlarge');
+        if (lbl) lbl.textContent = '文字:特大';
+      } else {
+        if (lbl) lbl.textContent = '文字:標準';
+      }
+    }
+
+    // --- HELP MODAL ---
+    function openHelpModal(tabNum = null) {
+      if (tabNum) state.helpTab = tabNum;
+      switchHelpTab(state.helpTab);
+      document.getElementById('modal-help').classList.remove('hidden');
+    }
+
+    function closeHelpModal() {
+      document.getElementById('modal-help').classList.add('hidden');
+    }
+
+    function switchHelpTab(tabNum) {
+      state.helpTab = tabNum;
+      [1, 2, 3, 4].forEach(n => {
+        const btn = document.getElementById(`help-tab-${n}`);
+        if (!btn) return;
+        btn.className = n === tabNum
+          ? 'help-tab px-3.5 py-2 rounded-t-lg border-t border-x border-slate-200 bg-white text-[#0f3a6d] whitespace-nowrap transition'
+          : 'help-tab px-3.5 py-2 rounded-t-lg border-t border-x border-transparent text-slate-600 hover:text-slate-900 whitespace-nowrap transition';
+      });
+
+      const body = document.getElementById('help-modal-body');
+      if (tabNum === 1) {
+        body.innerHTML = `
+          <div class="space-y-4">
+            <div class="bg-blue-50 border-l-4 border-blue-600 p-3.5 rounded-r-lg">
+              <div class="font-bold text-blue-900 text-sm">基本操作と画面構成について</div>
+              <p class="text-xs text-slate-700 mt-1">画面上部で「科目切替・残り時間・文字サイズ・電卓（数学のみ）」を操作し、中央エリアで設問に解答します。</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5">
+                <div class="font-bold text-slate-900"><i class="fa-regular fa-circle-dot text-blue-600 mr-1.5"></i>単一選択問題</div>
+                <p class="text-xs text-slate-600 leading-relaxed">ア・イ・ウ・エの選択肢をクリックすると選択状態になります。別の選択肢をクリックすればいつでも変更できます。</p>
+              </div>
+              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5">
+                <div class="font-bold text-slate-900"><i class="fa-regular fa-square-check text-blue-600 mr-1.5"></i>2つ選択問題（数学『23, 24』）</div>
+                <p class="text-xs text-slate-600 leading-relaxed">チェックボックス形式で<strong>2つ</strong>選択します。3つ目を選ぶと最も古い選択が自動的に入れ替わります（順不同・完全解答）。</p>
+              </div>
+              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5">
+                <div class="font-bold text-slate-900"><i class="fa-solid fa-arrows-left-right text-blue-600 mr-1.5"></i>設問・科目の移動</div>
+                <p class="text-xs text-slate-600 leading-relaxed">問題下部の「前の問題へ」「次の問題へ」ボタン、または画面上部の科目タブから自由に移動できます。</p>
+              </div>
+              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5">
+                <div class="font-bold text-slate-900"><i class="fa-solid fa-text-height text-blue-600 mr-1.5"></i>文字サイズ変更・タイマー非表示</div>
+                <p class="text-xs text-slate-600 leading-relaxed">ヘッダーの「文字:標準」を押すと<strong>標準 → 大 → 特大</strong>の3段階で拡大できます。</p>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (tabNum === 2) {
+        body.innerHTML = `
+          <div class="space-y-4">
+            <div class="bg-blue-50 border-l-4 border-blue-600 p-3.5 rounded-r-lg">
+              <div class="font-bold text-blue-900 text-sm">解答状況マップと「あとで見直す」フラグ</div>
+              <p class="text-xs text-slate-700 mt-1">右側の「解答状況マップ」から全科目の解答状況を一目で把握し、番号クリックで任意の設問へ即座にジャンプできます。</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="flex items-center gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200">
+                <span class="w-9 h-8 rounded border border-slate-300 bg-white font-mono font-bold text-slate-700 flex items-center justify-center shrink-0">1</span>
+                <div><div class="font-bold text-slate-800">白色パネル（未解答）</div><div class="text-slate-500">まだ解答が選択されていない設問です。</div></div>
+              </div>
+              <div class="flex items-center gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200">
+                <span class="w-9 h-8 rounded border border-blue-600 bg-blue-600 font-mono font-bold text-white flex items-center justify-center shrink-0">2</span>
+                <div><div class="font-bold text-slate-800">青色パネル（解答済）</div><div class="text-slate-500">解答入力が完了した設問です。</div></div>
+              </div>
+              <div class="flex items-center gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200">
+                <span class="w-9 h-8 rounded border border-blue-600 bg-blue-600 ring-2 ring-offset-1 ring-blue-700 font-mono font-bold text-white flex items-center justify-center shrink-0">3</span>
+                <div><div class="font-bold text-slate-800">外枠強調（表示中）</div><div class="text-slate-500">現在画面に表示されている設問です。</div></div>
+              </div>
+              <div class="flex items-center gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200">
+                <span class="relative w-9 h-8 rounded border border-slate-300 bg-white font-mono font-bold text-slate-700 flex items-center justify-center shrink-0">4<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 border border-white"></span></span>
+                <div><div class="font-bold text-slate-800">オレンジ色の点（見直し）</div><div class="text-slate-500">「あとで見直す」をONにした設問です。</div></div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (tabNum === 3) {
+        body.innerHTML = `
+          <div class="space-y-4">
+            <div class="bg-amber-50 border-l-4 border-amber-500 p-3.5 rounded-r-lg">
+              <div class="font-bold text-amber-950 text-sm">理科・社会の「分野選択」に関する重要ルール</div>
+              <p class="text-xs text-amber-900 mt-1">理科と社会には選択問題（各10点分）が含まれており、解答番号『37』および『53』で受験する分野を指定します。</p>
+            </div>
+            <div class="space-y-3 text-xs">
+              <div class="p-4 rounded-xl border border-slate-200 bg-white space-y-1">
+                <div class="font-bold text-[#0f3a6d] text-sm">【理科】解答番号『37』：生物 または 物理 を選択</div>
+                <p class="text-slate-600">『37』で選択した分野に応じて、問2（解答番号<strong>『38』〜『42』</strong>・各2点×5問＝10点）の出題内容が切り替わります。</p>
+              </div>
+              <div class="p-4 rounded-xl border border-slate-200 bg-white space-y-1">
+                <div class="font-bold text-[#0f3a6d] text-sm">【社会】解答番号『53』：世界史 または 日本史 を選択</div>
+                <p class="text-slate-600">『53』で選択した分野に応じて、問2（解答番号<strong>『54』〜『58』</strong>・各2点×5問＝10点）の出題内容が切り替わります。</p>
+              </div>
+              <div class="p-3.5 rounded-lg bg-red-50 border border-red-200 text-red-900">
+                <strong>注意：</strong>途中で選択分野を切り替えると、前の分野で解答した内容・フラグはリセットされます。
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (tabNum === 4) {
+        body.innerHTML = `
+          <div class="space-y-4">
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2.5 text-xs">
+              <div class="font-bold text-slate-900 text-sm"><i class="fa-regular fa-keyboard text-blue-600 mr-1.5"></i>キーボードショートカット</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div class="flex justify-between bg-white px-3 py-2 rounded border"><span>選択肢 ア〜エ 選択</span><span class="font-mono font-bold">1 〜 4</span></div>
+                <div class="flex justify-between bg-white px-3 py-2 rounded border"><span>前後の設問へ移動</span><span class="font-mono font-bold">← / →</span></div>
+                <div class="flex justify-between bg-white px-3 py-2 rounded border"><span>見直しフラグ切替</span><span class="font-mono font-bold">F</span></div>
+                <div class="flex justify-between bg-white px-3 py-2 rounded border"><span>操作ヘルプ開閉</span><span class="font-mono font-bold">H / ? / Esc</span></div>
+              </div>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 bg-white text-xs space-y-1.5">
+              <div class="font-bold text-slate-900 text-sm"><i class="fa-solid fa-paper-plane text-amber-500 mr-1.5"></i>提出手順</div>
+              <p class="text-slate-600 leading-relaxed">画面右上の「試験終了」ボタンを押し、確認画面で「提出して採点する」を選択すると採点結果と全設問の解説が表示されます。</p>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // --- TUTORIAL FLOW ---
+    function startTutorial() {
+      captureCandidateName();
+      state.tutorial.step = 1;
+      document.getElementById('screen-start').classList.add('hidden');
+      document.getElementById('screen-exam').classList.add('hidden');
+      document.getElementById('screen-result').classList.add('hidden');
+      document.getElementById('screen-tutorial').classList.remove('hidden');
+      renderTutorialStep();
+    }
+
+    function goTutorialStep(stepNum) {
+      state.tutorial.step = stepNum;
+      renderTutorialStep();
+      document.getElementById('tut-main-area').scrollTop = 0;
+    }
+
+    function handleTutorialPracticeOption(qKey, optKey, isMulti = false) {
+      if (!isMulti) {
+        state.tutorial.practiceAnswers[qKey] = [optKey];
+      } else {
+        const curr = state.tutorial.practiceAnswers[qKey] || [];
+        if (curr.includes(optKey)) {
+          state.tutorial.practiceAnswers[qKey] = curr.filter(k => k !== optKey);
+        } else if (curr.length < 2) {
+          state.tutorial.practiceAnswers[qKey] = [...curr, optKey];
+        } else {
+          state.tutorial.practiceAnswers[qKey] = [curr[1], optKey];
+        }
+      }
+      renderTutorialStep();
+    }
+
+    function toggleTutorialPracticeFlag(qKey) {
+      state.tutorial.practiceFlags[qKey] = !state.tutorial.practiceFlags[qKey];
+      renderTutorialStep();
+    }
+
+    function selectTutorialPracticeElective(branch) {
+      state.tutorial.practiceElective = branch;
+      renderTutorialStep();
+    }
+
+    function renderTutorialMap() {
+      const mapEl = document.getElementById('tut-map-buttons');
+      const items = [
+        { key: 'p1', label: '練習1', step: 1 },
+        { key: 'p2', label: '練習2', step: 2 },
+        { key: 'p3', label: '練習3', step: 3 }
+      ];
+      mapEl.innerHTML = items.map(it => {
+        const ans = state.tutorial.practiceAnswers[it.key] || [];
+        const isAns = it.key === 'p3' ? ans.length === 2 : ans.length >= 1;
+        const isFlag = !!state.tutorial.practiceFlags[it.key];
+        const isCurr = state.tutorial.step === it.step;
+        let cls = 'bg-white border-slate-300 text-slate-700 hover:border-blue-500';
+        if (isAns) cls = 'bg-blue-600 border-blue-600 text-white';
+        if (isCurr) cls += ' ring-2 ring-offset-1 ring-amber-500 font-extrabold';
+        return `
+          <button type="button" onclick="goTutorialStep(${it.step})"
+            class="relative h-10 rounded-lg border text-xs font-bold transition flex items-center justify-center ${cls}">
+            <span>${it.label}</span>
+            ${isFlag ? '<span class="absolute -top-1.5 -right-1.5 w-3 h-3 rounded-full bg-amber-400 border border-white"></span>' : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderTutorialStep() {
+      const step = state.tutorial.step;
+      [1, 2, 3, 4].forEach(s => {
+        const pill = document.getElementById(`tut-step-pill-${s}`);
+        if (!pill) return;
+        if (s === step) pill.className = 'tut-pill px-3 py-1 rounded-full font-bold bg-white text-[#0f3a6d] shadow-xs whitespace-nowrap';
+        else if (s < step) pill.className = 'tut-pill px-3 py-1 rounded-full font-bold bg-blue-500/40 text-white border border-blue-300/40 whitespace-nowrap';
+        else pill.className = 'tut-pill px-3 py-1 rounded-full font-bold bg-blue-900/60 text-blue-200 whitespace-nowrap';
+      });
+
+      const sidebar = document.getElementById('tut-sidebar-map');
+      if (step === 2) sidebar.classList.add('tutorial-highlight');
+      else sidebar.classList.remove('tutorial-highlight');
+
+      renderTutorialMap();
+      const container = document.getElementById('tut-content-container');
+      let html = '';
+
+      if (step === 1) {
+        const sel = state.tutorial.practiceAnswers.p1 || [];
+        const opts = [
+          { key: 'ア', label: '中学〜高校生レベル（第1回より少し難しめ）' },
+          { key: 'イ', label: '小学校低学年レベル' },
+          { key: 'ウ', label: '大学院博士課程レベル' },
+          { key: 'エ', label: '選択肢にない' }
+        ];
+        html = `
+          <div class="bg-white rounded-xl border-l-4 border-amber-500 shadow-sm p-5 space-y-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded">Step 1 / 4：基本操作</span>
+            <h2 class="text-lg font-bold text-slate-900">画面の見方と選択肢の選び方</h2>
+            <p class="text-xs sm:text-sm text-slate-700">選択肢カードをクリックして解答を選んでみてください。選択はいつでも変更できます。</p>
+          </div>
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div class="flex items-center gap-2"><span class="bg-[#0f3a6d] text-white text-xs font-bold px-2.5 py-1 rounded">練習問題 1</span><span class="ans-badge">『練習1』</span></div>
+              <span class="text-xs text-slate-500">単一選択</span>
+            </div>
+            <div class="text-base sm:text-lg font-bold text-slate-900">【練習問1】第2回たくあんず学力テストの出題レベルとして正しいものを選べ。</div>
+            <div class="space-y-3">
+              ${opts.map(o => {
+                const isSel = sel.includes(o.key);
+                return `
+                  <button type="button" onclick="handleTutorialPracticeOption('p1', '${o.key}', false)"
+                    class="w-full p-4 rounded-xl border-2 text-left transition flex items-center gap-3.5 ${isSel ? 'border-blue-600 bg-blue-50/80' : 'border-slate-200 hover:border-blue-400'}">
+                    <span class="w-6 h-6 shrink-0 rounded-full border-2 flex items-center justify-center ${isSel ? 'border-blue-600 bg-blue-600 text-white' : 'border-slate-300 bg-white'}">${isSel ? '<i class="fa-solid fa-check text-xs"></i>' : ''}</span>
+                    <span class="w-7 h-7 shrink-0 rounded-lg font-bold text-sm flex items-center justify-center ${isSel ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700'}">${o.key}</span>
+                    <span class="text-sm sm:text-base font-medium ${isSel ? 'text-blue-950 font-bold' : 'text-slate-800'}">${o.label}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <div class="pt-4 border-t border-slate-100 flex justify-end">
+              <button type="button" onclick="goTutorialStep(2)" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm px-6 py-2.5 rounded-lg shadow flex items-center gap-2">
+                <span>次へ（Step 2：見直しフラグとマップ）</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (step === 2) {
+        const sel = state.tutorial.practiceAnswers.p2 || [];
+        const isFlagged = !!state.tutorial.practiceFlags.p2;
+        const opts = [
+          { key: 'ア', label: '解答状況マップのパネルが青色に変わる' },
+          { key: 'イ', label: '試験が強制終了する' },
+          { key: 'ウ', label: '残り時間が0になる' },
+          { key: 'エ', label: '画面が白黒になる' }
+        ];
+        html = `
+          <div class="bg-white rounded-xl border-l-4 border-amber-500 shadow-sm p-5 space-y-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded">Step 2 / 4：便利機能</span>
+            <h2 class="text-lg font-bold text-slate-900">「あとで見直す」フラグと解答状況マップ</h2>
+            <p class="text-xs sm:text-sm text-slate-700">迷った問題には「あとで見直す」でオレンジ色の目印を付け、右側のマップからいつでも戻ることができます。</p>
+          </div>
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div class="flex items-center gap-2"><span class="bg-[#0f3a6d] text-white text-xs font-bold px-2.5 py-1 rounded">練習問題 2</span><span class="ans-badge">『練習2』</span></div>
+              <button type="button" onclick="toggleTutorialPracticeFlag('p2')"
+                class="tutorial-highlight flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-lg border transition ${isFlagged ? 'bg-amber-100 border-amber-400 text-amber-900' : 'bg-slate-50 border-slate-300 text-slate-700'}">
+                <i class="fa-solid fa-flag ${isFlagged ? 'text-amber-500' : 'text-slate-400'}"></i>
+                <span>${isFlagged ? '見直しフラグON（クリックで解除）' : 'ここを押して「あとで見直す」を体験'}</span>
+              </button>
+            </div>
+            <div class="text-base sm:text-lg font-bold text-slate-900">【練習問2】問題に解答すると、右側のマップはどう変化しますか？</div>
+            <div class="space-y-3">
+              ${opts.map(o => {
+                const isSel = sel.includes(o.key);
+                return `
+                  <button type="button" onclick="handleTutorialPracticeOption('p2', '${o.key}', false)"
+                    class="w-full p-4 rounded-xl border-2 text-left transition flex items-center gap-3.5 ${isSel ? 'border-blue-600 bg-blue-50/80' : 'border-slate-200 hover:border-blue-400'}">
+                    <span class="w-6 h-6 shrink-0 rounded-full border-2 flex items-center justify-center ${isSel ? 'border-blue-600 bg-blue-600 text-white' : 'border-slate-300 bg-white'}">${isSel ? '<i class="fa-solid fa-check text-xs"></i>' : ''}</span>
+                    <span class="w-7 h-7 shrink-0 rounded-lg font-bold text-sm flex items-center justify-center ${isSel ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700'}">${o.key}</span>
+                    <span class="text-sm sm:text-base font-medium ${isSel ? 'text-blue-950 font-bold' : 'text-slate-800'}">${o.label}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+              <button type="button" onclick="goTutorialStep(1)" class="px-4 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-700 font-bold text-sm"><i class="fa-solid fa-arrow-left mr-1"></i>Step 1へ戻る</button>
+              <button type="button" onclick="goTutorialStep(3)" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm px-6 py-2.5 rounded-lg shadow">次へ（Step 3）<i class="fa-solid fa-arrow-right ml-1"></i></button>
+            </div>
+          </div>
+        `;
+      } else if (step === 3) {
+        const sel = state.tutorial.practiceAnswers.p3 || [];
+        const elec = state.tutorial.practiceElective;
+        const opts = [
+          { key: 'ア', label: '√9' },
+          { key: 'イ', label: '2²' },
+          { key: 'ウ', label: '9 ÷ 3' },
+          { key: 'エ', label: '2 × 3' }
+        ];
+        html = `
+          <div class="bg-white rounded-xl border-l-4 border-amber-500 shadow-sm p-5 space-y-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700 bg-amber-100 px-2.5 py-0.5 rounded">Step 3 / 4：特殊な出題形式</span>
+            <h2 class="text-lg font-bold text-slate-900">2つ選択問題と理科・社会の「分野選択」</h2>
+            <p class="text-xs sm:text-sm text-slate-700">理科は「生物 or 物理」、社会は「世界史 or 日本史」のどちらか1分野を選択して解答します。</p>
+          </div>
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div class="flex items-center gap-2"><span class="bg-[#0f3a6d] text-white text-xs font-bold px-2.5 py-1 rounded">練習問題 3</span><span class="ans-badge">『練習3』</span></div>
+              <span class="text-xs font-bold text-blue-700">2つ選択（現在 ${sel.length}/2個 選択中）</span>
+            </div>
+            <div class="text-base font-bold text-slate-900">【練習問3】次のうち、値が「3」になるものを<strong>2つ</strong>選べ。</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${opts.map(o => {
+                const isSel = sel.includes(o.key);
+                return `
+                  <button type="button" onclick="handleTutorialPracticeOption('p3', '${o.key}', true)"
+                    class="p-3.5 rounded-xl border-2 text-left transition flex items-center gap-3 ${isSel ? 'border-blue-600 bg-blue-50/80' : 'border-slate-200 hover:border-blue-400'}">
+                    <span class="w-5 h-5 shrink-0 rounded-md border-2 flex items-center justify-center ${isSel ? 'border-blue-600 bg-blue-600 text-white' : 'border-slate-300 bg-white'}">${isSel ? '<i class="fa-solid fa-check text-xs"></i>' : ''}</span>
+                    <span class="font-bold text-sm text-slate-700">${o.key}:</span>
+                    <span class="text-sm font-bold text-slate-900">${o.label}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <div class="mt-4 pt-4 border-t border-slate-200 space-y-3">
+              <div class="text-xs font-bold text-slate-700"><i class="fa-solid fa-code-branch text-blue-600 mr-1"></i>分野選択の切り替えイメージ（理科『37』・社会『53』）</div>
+              <div class="grid grid-cols-2 gap-3">
+                <button type="button" onclick="selectTutorialPracticeElective('bio')" class="p-3 rounded-lg border-2 text-sm font-bold ${elec === 'bio' ? 'border-blue-600 bg-blue-50 text-blue-900' : 'border-slate-200 text-slate-600'}">生物を選択（例）</button>
+                <button type="button" onclick="selectTutorialPracticeElective('phys')" class="p-3 rounded-lg border-2 text-sm font-bold ${elec === 'phys' ? 'border-blue-600 bg-blue-50 text-blue-900' : 'border-slate-200 text-slate-600'}">物理を選択（例）</button>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+              <button type="button" onclick="goTutorialStep(2)" class="px-4 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-700 font-bold text-sm"><i class="fa-solid fa-arrow-left mr-1"></i>Step 2へ戻る</button>
+              <button type="button" onclick="goTutorialStep(4)" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm px-6 py-2.5 rounded-lg shadow">次へ（Step 4）<i class="fa-solid fa-arrow-right ml-1"></i></button>
+            </div>
+          </div>
+        `;
+      } else if (step === 4) {
+        const durLabel = state.selectedDurationMin === 0 ? '時間制限なし' : `${state.selectedDurationMin}分`;
+        html = `
+          <div class="bg-white rounded-xl border-l-4 border-emerald-500 shadow-sm p-5 space-y-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded">Step 4 / 4：最終確認</span>
+            <h2 class="text-lg font-bold text-slate-900">試験の終了・提出方法と受験前の最終確認</h2>
+            <p class="text-xs sm:text-sm text-slate-700">右上の「試験終了」ボタンから解答を提出すると自動採点と詳細解説レポートが表示されます。</p>
+          </div>
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-5">
+            <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm">
+              <div>
+                <span class="text-slate-600">受験者：</span><strong class="text-slate-900 mr-4">${escapeHtml(state.candidateName)}</strong>
+                <span class="text-slate-600">制限時間：</span><strong class="text-blue-800">${durLabel}</strong>
+              </div>
+              <span class="text-emerald-700 font-bold"><i class="fa-solid fa-check-circle mr-1"></i>準備完了</span>
+            </div>
+            <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <button type="button" onclick="goTutorialStep(3)" class="w-full sm:w-auto px-4 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-700 font-bold text-sm"><i class="fa-solid fa-arrow-left mr-1"></i>Step 3へ戻る</button>
+              <button type="button" onclick="openStartRealExamModal()" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm sm:text-base px-7 py-3.5 rounded-lg shadow-md flex items-center justify-center gap-2">
+                <i class="fa-solid fa-play"></i><span>チュートリアルを完了し、第2回本番を開始する</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+      container.innerHTML = html;
+    }
+
+    function openStartRealExamModal() {
+      document.getElementById('confirm-start-name').textContent = state.candidateName;
+      document.getElementById('confirm-start-duration').textContent =
+        state.selectedDurationMin === 0 ? '時間制限なし' : `${state.selectedDurationMin}分`;
+      document.getElementById('modal-start-real-exam').classList.remove('hidden');
+    }
+
+    function closeStartRealExamModal() {
+      document.getElementById('modal-start-real-exam').classList.add('hidden');
+    }
+
+    function confirmAndStartRealExam() {
+      closeStartRealExamModal();
+      state.tutorial.completed = true;
+      startExam();
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // 4. EXAM ENGINE & TIMER
+    // =========================================================================
+    function startExam() {
+      captureCandidateName();
+      state.remainingSeconds = state.selectedDurationMin * 60;
+      state.startTimeTimestamp = Date.now();
+      state.isSubmitted = false;
+
+      document.getElementById('header-candidate-name').textContent = state.candidateName;
+      document.getElementById('screen-start').classList.add('hidden');
+      document.getElementById('screen-tutorial').classList.add('hidden');
+      document.getElementById('screen-result').classList.add('hidden');
+      document.getElementById('screen-exam').classList.remove('hidden');
+
+      updateTimerDisplay();
+      if (state.timerInterval) clearInterval(state.timerInterval);
+
+      if (state.selectedDurationMin > 0) {
+        state.timerInterval = setInterval(() => {
+          if (state.remainingSeconds > 0) {
+            state.remainingSeconds--;
+            updateTimerDisplay();
+          } else {
+            clearInterval(state.timerInterval);
+            finishExam(true);
+          }
+        }, 1000);
+      }
+      switchSubject('kokugo');
+    }
+
+    function updateTimerDisplay() {
+      const display = document.getElementById('timer-display');
+      if (state.selectedDurationMin === 0) {
+        display.textContent = '制限なし';
+        display.classList.remove('text-red-400', 'animate-pulse');
+        return;
+      }
+      if (state.timerHidden) {
+        display.textContent = '--:--';
+        display.classList.remove('text-red-400', 'animate-pulse');
+        return;
+      }
+      const mins = Math.floor(state.remainingSeconds / 60);
+      const secs = state.remainingSeconds % 60;
+      display.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      if (state.remainingSeconds <= 300) display.classList.add('text-red-400', 'animate-pulse');
+      else display.classList.remove('text-red-400', 'animate-pulse');
+    }
+
+    function toggleTimerVisibility() {
+      state.timerHidden = !state.timerHidden;
+      const icon = document.querySelector('#btn-timer-vis i');
+      icon.className = state.timerHidden ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+      updateTimerDisplay();
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION & RENDERING EXAM WORKSPACE
+    // =========================================================================
+    function switchSubject(subjId, targetUid = null) {
+      state.currentSubject = subjId;
+
+      document.querySelectorAll('.subj-tab').forEach(tab => {
+        tab.classList.remove('border-white', 'text-white', 'bg-blue-900/40');
+        tab.classList.add('border-transparent');
+        if (tab.id !== 'tab-review') tab.classList.add('text-blue-200');
+      });
+      const activeTab = document.getElementById(`tab-${subjId}`);
+      if (activeTab) {
+        activeTab.classList.remove('border-transparent', 'text-blue-200');
+        activeTab.classList.add('border-white', 'text-white', 'bg-blue-900/40');
+      }
+
+      const calcBtn = document.getElementById('btn-calc-toggle');
+      if (subjId === 'sugaku') {
+        calcBtn.classList.remove('hidden');
+        calcBtn.classList.add('flex');
+      } else {
+        calcBtn.classList.add('hidden');
+        calcBtn.classList.remove('flex');
+        document.getElementById('floating-calculator').classList.add('hidden');
+      }
+
+      if (subjId === 'review') {
+        renderReviewOverview();
+        renderAnswerMap();
+        return;
+      }
+
+      const activeQs = getActiveQuestionsForSubject(subjId);
+      if (targetUid && activeQs.some(q => q.uid === targetUid)) {
+        state.currentUid = targetUid;
+      } else if (activeQs.length > 0) {
+        state.currentUid = activeQs[0].uid;
+      }
+
+      renderCurrentQuestion();
+      renderAnswerMap();
+      document.getElementById('main-question-area').scrollTop = 0;
+    }
+
+    function jumpToQuestion(uid) {
+      const q = QUESTION_BANK.find(item => item.uid === uid);
+      if (!q) return;
+      switchSubject(q.subject, uid);
+    }
+
+    function renderCurrentQuestion() {
+      const container = document.getElementById('question-container');
+      const activeQs = getActiveQuestionsForSubject(state.currentSubject);
+      const qIndex = activeQs.findIndex(q => q.uid === state.currentUid);
+      const q = activeQs[qIndex];
+      if (!q) return;
+
+      const subjObj = SUBJECTS.find(s => s.id === q.subject);
+      const ansBadgesHtml = q.ansNums.map(n => `<span class="ans-badge">『${n}』</span>`).join(' ');
+      const isFlagged = !!state.flags[q.uid];
+
+      let html = `
+        <div class="bg-white rounded-xl shadow-xs border border-slate-200 p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              <span class="bg-[#0f3a6d] text-white text-xs font-bold px-2.5 py-1 rounded">${subjObj.name}</span>
+              <span class="font-bold text-sm sm:text-base text-slate-800">${q.sectionTitle}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-slate-500 font-medium">設問 ${qIndex + 1} / ${activeQs.length}</span>
+              <button type="button" onclick="toggleFlag('${q.uid}')"
+                class="flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg border transition ${
+                  isFlagged ? 'bg-amber-100 border-amber-400 text-amber-900' : 'bg-slate-50 border-slate-300 text-slate-600 hover:bg-amber-50'
+                }">
+                <i class="fa-solid fa-flag ${isFlagged ? 'text-amber-500' : 'text-slate-400'}"></i>
+                <span>${isFlagged ? '見直しフラグON' : 'あとで見直す'}</span>
+              </button>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 mt-3 font-medium">${q.instruction}</p>
+        </div>
+      `;
+
+      if (q.leadText) {
+        html += `
+          <div class="bg-amber-50/40 rounded-xl shadow-xs border border-slate-200 p-5 sm:p-6">
+            <div class="text-xs font-bold text-slate-500 mb-2 flex items-center gap-1.5">
+              <i class="fa-solid fa-book-open text-blue-600"></i>
+              <span>【課題文】</span>
+            </div>
+            <div class="selectable-text text-base sm:text-lg leading-loose text-slate-900 font-serif tracking-wide">
+              ${q.leadText}
+            </div>
+          </div>
+        `;
+      }
+
+      html += `
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-7 space-y-6">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold text-slate-500">解答番号:</span>
+              ${ansBadgesHtml}
+              ${q.points > 0 ? `<span class="text-xs bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-medium">配点: ${q.points}点</span>` : ''}
+            </div>
+            <div class="selectable-text q-text-dynamic text-base sm:text-lg font-bold text-slate-900 leading-relaxed pt-1">
+              ${q.questionText}
+            </div>
+            ${q.subNote ? `<div class="text-sm text-slate-600 bg-slate-50 px-3.5 py-2 rounded-lg border border-slate-200">${q.subNote}</div>` : ''}
+          </div>
+      `;
+
+      if (q.isElectiveSelector) {
+        const currentBranch = q.subject === 'rika' ? state.electives.rika : state.electives.shakai;
+        html += `
+          <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 text-xs sm:text-sm text-blue-900 flex items-start gap-2.5">
+            <i class="fa-solid fa-circle-exclamation text-blue-600 mt-0.5"></i>
+            <div>
+              <strong>重要：</strong>ここで選択した分野に応じて、問2（解答番号 ${q.subject === 'rika' ? '『38』〜『42』' : '『54』〜『58』'}）の出題内容が切り替わります。
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${q.options.map(opt => {
+              const isSelected = currentBranch === opt.key;
+              return `
+                <button type="button" onclick="selectElectiveBranch('${q.subject}', '${opt.key}')"
+                  class="p-5 rounded-xl border-2 text-left transition flex items-center justify-between ${
+                    isSelected ? 'border-blue-600 bg-blue-50/90 shadow-sm' : 'border-slate-200 hover:border-blue-400 hover:bg-slate-50'
+                  }">
+                  <div class="flex items-center gap-3">
+                    <span class="w-6 h-6 rounded-full border-2 flex items-center justify-center ${
+                      isSelected ? 'border-blue-600 bg-blue-600 text-white' : 'border-slate-300'
+                    }">${isSelected ? '<i class="fa-solid fa-check text-xs"></i>' : ''}</span>
+                    <span class="font-bold text-base sm:text-lg ${isSelected ? 'text-blue-900' : 'text-slate-800'}">${opt.label}</span>
+                  </div>
+                  <i class="fa-solid fa-chevron-right text-slate-400"></i>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else {
+        const selectedArr = state.answers[q.uid] || [];
+        const isMulti = q.type === 'multi2';
+        html += `
+          <div class="space-y-3">
+            ${isMulti ? `<div class="text-xs font-bold text-blue-700"><i class="fa-regular fa-square-check mr-1"></i>該当するものを2つ選択してください（現在 ${selectedArr.length}/2個 選択中）</div>` : ''}
+            ${q.options.map(opt => {
+              const isSelected = selectedArr.includes(opt.key);
+              return `
+                <button type="button" onclick="handleOptionSelect('${q.uid}', '${opt.key}')"
+                  class="w-full p-4 rounded-xl border-2 text-left transition flex items-center gap-3.5 ${
+                    isSelected ? 'border-blue-600 bg-blue-50/80 shadow-xs' : 'border-slate-200 hover:border-blue-400 hover:bg-slate-50'
+                  }">
+                  <span class="w-6 h-6 shrink-0 ${isMulti ? 'rounded-md' : 'rounded-full'} border-2 flex items-center justify-center transition ${
+                    isSelected ? 'border-blue-600 bg-blue-600 text-white' : 'border-slate-300 bg-white'
+                  }">${isSelected ? '<i class="fa-solid fa-check text-xs"></i>' : ''}</span>
+                  <span class="w-7 h-7 shrink-0 rounded-lg font-bold text-sm flex items-center justify-center ${
+                    isSelected ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700'
+                  }">${opt.key}</span>
+                  <span class="selectable-text opt-text-dynamic text-sm sm:text-base font-medium ${isSelected ? 'text-blue-950 font-bold' : 'text-slate-800'}">
+                    ${opt.label}
+                  </span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      const prevQ = qIndex > 0 ? activeQs[qIndex - 1] : null;
+      const nextQ = qIndex < activeQs.length - 1 ? activeQs[qIndex + 1] : null;
+      const subjIdx = SUBJECTS.findIndex(s => s.id === q.subject);
+      const nextSubj = subjIdx < SUBJECTS.length - 1 ? SUBJECTS[subjIdx + 1] : null;
+      const prevSubj = subjIdx > 0 ? SUBJECTS[subjIdx - 1] : null;
+
+      html += `
+        <div class="pt-5 border-t border-slate-100 flex items-center justify-between gap-3">
+          ${prevQ ? `
+            <button type="button" onclick="jumpToQuestion('${prevQ.uid}')"
+              class="px-4 sm:px-5 py-2.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm flex items-center gap-2 transition">
+              <i class="fa-solid fa-arrow-left"></i><span>前の問題へ</span>
+            </button>
+          ` : prevSubj ? `
+            <button type="button" onclick="switchSubject('${prevSubj.id}')"
+              class="px-4 sm:px-5 py-2.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm flex items-center gap-2 transition">
+              <i class="fa-solid fa-arrow-left"></i><span>前の科目（${prevSubj.name}）</span>
+            </button>
+          ` : `<div></div>`}
+
+          ${nextQ ? `
+            <button type="button" onclick="jumpToQuestion('${nextQ.uid}')"
+              class="px-5 sm:px-6 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-xs flex items-center gap-2 transition">
+              <span>次の問題へ</span><i class="fa-solid fa-arrow-right"></i>
+            </button>
+          ` : nextSubj ? `
+            <button type="button" onclick="switchSubject('${nextSubj.id}')"
+              class="px-5 sm:px-6 py-2.5 rounded-lg bg-[#0f3a6d] hover:bg-blue-900 text-white font-bold text-sm shadow-xs flex items-center gap-2 transition">
+              <span>次の科目（${nextSubj.name}）へ</span><i class="fa-solid fa-arrow-right"></i>
+            </button>
+          ` : `
+            <button type="button" onclick="switchSubject('review')"
+              class="px-5 sm:px-6 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm shadow-xs flex items-center gap-2 transition">
+              <i class="fa-solid fa-list-check"></i><span>見直し一覧へ進む</span>
+            </button>
+          `}
+        </div>
+      </div>
+      `;
+
+      if ((q.subject === 'rika' && !state.electives.rika && q.uid === 'q_37') ||
+          (q.subject === 'shakai' && !state.electives.shakai && q.uid === 'q_53')) {
+        html += `
+          <div class="bg-amber-50 border border-amber-300 rounded-xl p-4 text-sm text-amber-900 flex items-center gap-3">
+            <i class="fa-solid fa-triangle-exclamation text-amber-600 text-lg"></i>
+            <span>上の選択肢から受験する分野を選ぶと、続く5問（10点分）が表示されます。</span>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function handleOptionSelect(uid, optionKey) {
+      const q = QUESTION_BANK.find(item => item.uid === uid);
+      if (!q) return;
+      if (q.type === 'single') {
+        state.answers[uid] = [optionKey];
+      } else if (q.type === 'multi2') {
+        const current = state.answers[uid] || [];
+        if (current.includes(optionKey)) {
+          state.answers[uid] = current.filter(k => k !== optionKey);
+        } else if (current.length < 2) {
+          state.answers[uid] = [...current, optionKey];
+        } else {
+          state.answers[uid] = [current[1], optionKey];
+        }
+      }
+      renderCurrentQuestion();
+      renderAnswerMap();
+    }
+
+    function selectElectiveBranch(subjId, branchKey) {
+      state.electives[subjId] = branchKey;
+      QUESTION_BANK.forEach(q => {
+        if (q.subject === subjId && q.electiveBranch && q.electiveBranch !== branchKey) {
+          delete state.answers[q.uid];
+          delete state.flags[q.uid];
+        }
+      });
+      renderCurrentQuestion();
+      renderAnswerMap();
+    }
+
+    function toggleFlag(uid) {
+      if (state.flags[uid]) delete state.flags[uid];
+      else state.flags[uid] = true;
+      if (state.currentSubject === 'review') renderReviewOverview();
+      else renderCurrentQuestion();
+      renderAnswerMap();
+    }
+
+    // =========================================================================
+    // 6. RIGHT SIDEBAR ANSWER MAP & REVIEW OVERVIEW
+    // =========================================================================
+    function renderAnswerMap() {
+      const mapContainer = document.getElementById('answer-map-grid');
+      let totalAnswered = 0;
+      let html = '';
+
+      SUBJECTS.forEach(subj => {
+        const qs = getActiveQuestionsForSubject(subj.id);
+        const answeredCount = qs.filter(isQuestionAnswered).length;
+        totalAnswered += answeredCount;
+
+        const tabBadge = document.getElementById(`badge-tab-${subj.id}`);
+        if (tabBadge) {
+          const expectedTotal = (subj.id === 'rika' || subj.id === 'shakai') ? 16 : qs.length;
+          tabBadge.textContent = `${answeredCount}/${expectedTotal}`;
+        }
+
+        html += `
+          <div>
+            <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-1.5">
+              <span>${subj.name}</span>
+              <span class="text-slate-400 font-mono">${answeredCount}/${(subj.id === 'rika' || subj.id === 'shakai') ? 16 : qs.length}</span>
+            </div>
+            <div class="grid grid-cols-5 gap-1.5">
+        `;
+
+        qs.forEach(q => {
+          const answered = isQuestionAnswered(q);
+          const flagged = !!state.flags[q.uid];
+          const isCurrent = state.currentSubject !== 'review' && state.currentUid === q.uid;
+          const label = q.ansNums.length > 1 ? `${q.ansNums[0]}・${q.ansNums[1]}` : `${q.ansNums[0]}`;
+
+          let btnClass = 'bg-white border-slate-300 text-slate-700 hover:border-blue-500';
+          if (answered) btnClass = 'bg-blue-600 border-blue-600 text-white hover:bg-blue-700';
+          if (isCurrent) btnClass += ' ring-2 ring-offset-1 ring-blue-700 font-extrabold';
+
+          html += `
+            <button type="button" onclick="jumpToQuestion('${q.uid}')"
+              class="relative h-8 rounded border text-xs font-mono font-bold transition flex items-center justify-center ${btnClass}">
+              <span>${label}</span>
+              ${flagged ? `<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 border border-white"></span>` : ''}
+            </button>
+          `;
+        });
+
+        if ((subj.id === 'rika' && !state.electives.rika) || (subj.id === 'shakai' && !state.electives.shakai)) {
+          const startNum = subj.id === 'rika' ? 38 : 54;
+          for (let i = 0; i < 5; i++) {
+            html += `
+              <button type="button" onclick="jumpToQuestion('${subj.id === 'rika' ? 'q_37' : 'q_53'}')"
+                title="分野未選択"
+                class="h-8 rounded border border-dashed border-slate-300 bg-slate-50 text-slate-400 text-xs font-mono flex items-center justify-center">
+                ${startNum + i}
+              </button>
+            `;
+          }
+        }
+
+        html += `</div></div>`;
+      });
+
+      mapContainer.innerHTML = html;
+      document.getElementById('total-progress-text').textContent = `解答済: ${totalAnswered} / 67`;
+    }
+
+    function renderReviewOverview() {
+      const container = document.getElementById('question-container');
+      let html = `
+        <div class="bg-white rounded-xl shadow-xs border border-slate-200 p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-list-check text-blue-600"></i>
+                <span>全問解答状況・見直し一覧</span>
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">未解答の設問や見直しフラグが付いた設問を確認できます。</p>
+            </div>
+            <button type="button" onclick="openSubmitModal()"
+              class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm px-5 py-2.5 rounded-lg shadow transition flex items-center gap-2 self-start">
+              <i class="fa-solid fa-paper-plane"></i><span>受験を終了して提出</span>
+            </button>
+          </div>
+      `;
+
+      SUBJECTS.forEach(subj => {
+        const qs = getActiveQuestionsForSubject(subj.id);
+        html += `
+          <div class="mt-6">
+            <h3 class="font-bold text-sm text-[#0f3a6d] bg-blue-50 px-3 py-2 rounded-lg mb-2 flex items-center justify-between">
+              <span>【${subj.name}】</span>
+              <span class="text-xs font-normal text-slate-600">クリックで問題へジャンプ</span>
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        `;
+
+        qs.forEach(q => {
+          const answered = isQuestionAnswered(q);
+          const flagged = !!state.flags[q.uid];
+          const numStr = q.ansNums.map(n => `『${n}』`).join('');
+          let ansText = '未解答';
+          if (q.isElectiveSelector) {
+            const b = q.subject === 'rika' ? state.electives.rika : state.electives.shakai;
+            if (b === 'bio') ansText = '生物';
+            else if (b === 'phys') ansText = '物理';
+            else if (b === 'world') ansText = '世界史';
+            else if (b === 'japan') ansText = '日本史';
+          } else if (state.answers[q.uid] && state.answers[q.uid].length > 0) {
+            ansText = state.answers[q.uid].join(', ');
+          }
+
+          html += `
+            <button type="button" onclick="jumpToQuestion('${q.uid}')"
+              class="flex items-center justify-between p-3 rounded-lg border text-left transition hover:border-blue-500 ${
+                !answered ? 'bg-red-50/50 border-red-200' : 'bg-white border-slate-200'
+              }">
+              <div class="flex items-center gap-2.5">
+                <span class="ans-badge text-xs">${numStr}</span>
+                <span class="text-xs sm:text-sm font-bold ${answered ? 'text-slate-800' : 'text-red-600'}">解答: ${ansText}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                ${flagged ? '<span class="text-xs bg-amber-100 text-amber-800 px-2 py-0.5 rounded font-bold"><i class="fa-solid fa-flag text-amber-500 mr-1"></i>見直し</span>' : ''}
+                <i class="fa-solid fa-chevron-right text-slate-400 text-xs"></i>
+              </div>
+            </button>
+          `;
+        });
+
+        html += `</div></div>`;
+      });
+
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 7. SUBMIT MODAL & AUTOMATIC GRADING ENGINE
+    // =========================================================================
+    function openSubmitModal() {
+      const allQs = getAllActiveQuestions();
+      const unansweredCount = allQs.filter(q => !isQuestionAnswered(q)).length;
+      const flaggedCount = allQs.filter(q => !!state.flags[q.uid]).length;
+
+      let warnings = [];
+      if (!state.electives.rika) warnings.push('・理科の選択分野『37』（生物・物理）が未選択です。');
+      if (!state.electives.shakai) warnings.push('・社会の選択分野『53』（世界史・日本史）が未選択です。');
+      if (unansweredCount > 0) warnings.push(`・未解答の設問が <strong>${unansweredCount}問</strong> あります。`);
+      if (flaggedCount > 0) warnings.push(`・「あとで見直す」フラグが付いた設問が <strong>${flaggedCount}問</strong> あります。`);
+
+      const warnBox = document.getElementById('submit-warning-box');
+      if (warnings.length > 0) {
+        warnBox.className = 'bg-amber-50 border border-amber-300 rounded-lg p-3.5 text-xs text-amber-900 space-y-1';
+        warnBox.innerHTML = `<div class="font-bold mb-1"><i class="fa-solid fa-triangle-exclamation text-amber-600 mr-1"></i>確認事項：</div>` + warnings.map(w => `<div>${w}</div>`).join('');
+      } else {
+        warnBox.className = 'bg-emerald-50 border border-emerald-200 rounded-lg p-3.5 text-xs text-emerald-900';
+        warnBox.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-1"></i>すべての必須選択および設問への解答が完了しています。`;
+      }
+
+      document.getElementById('modal-submit').classList.remove('hidden');
+    }
+
+    function closeSubmitModal() {
+      document.getElementById('modal-submit').classList.add('hidden');
+    }
+
+    function closeTimeupModal() {
+      document.getElementById('modal-timeup').classList.add('hidden');
+    }
+
+    function finishExam(isAutoTimeup) {
+      if (state.isSubmitted) return;
+      state.isSubmitted = true;
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      state.endTimeTimestamp = Date.now();
+
+      closeSubmitModal();
+      document.getElementById('floating-calculator').classList.add('hidden');
+      if (isAutoTimeup) document.getElementById('modal-timeup').classList.remove('hidden');
+
+      gradeAndRenderResults();
+    }
+
+    function gradeAndRenderResults() {
+      document.getElementById('screen-exam').classList.add('hidden');
+      document.getElementById('screen-result').classList.remove('hidden');
+
+      let subjectScores = { kokugo: 0, sugaku: 0, rika: 0, shakai: 0, eigo: 0 };
+      let totalCorrectQs = 0;
+      let totalScoredQs = 0;
+
+      const activeQs = getAllActiveQuestions();
+      activeQs.forEach(q => {
+        if (q.isElectiveSelector) return;
+        totalScoredQs++;
+        const userAns = state.answers[q.uid] || [];
+        if (checkQuestionCorrect(q, userAns)) {
+          subjectScores[q.subject] += q.points;
+          totalCorrectQs++;
+        }
+      });
+
+      const totalScore = Object.values(subjectScores).reduce((a, b) => a + b, 0);
+      document.getElementById('res-total-score').textContent = totalScore;
+
+      const rankBadge = document.getElementById('res-rank-badge');
+      if (totalScore >= 90) {
+        rankBadge.textContent = '評価: S（大変優秀です！）';
+        rankBadge.className = 'mt-3 px-4 py-1 rounded-full text-sm font-bold bg-amber-100 text-amber-900 border border-amber-300';
+      } else if (totalScore >= 80) {
+        rankBadge.textContent = '評価: A（優秀な成績です）';
+        rankBadge.className = 'mt-3 px-4 py-1 rounded-full text-sm font-bold bg-blue-100 text-blue-800';
+      } else if (totalScore >= 60) {
+        rankBadge.textContent = '評価: B（合格圏内です）';
+        rankBadge.className = 'mt-3 px-4 py-1 rounded-full text-sm font-bold bg-emerald-100 text-emerald-800';
+      } else {
+        rankBadge.textContent = '評価: C（復習して再挑戦しよう）';
+        rankBadge.className = 'mt-3 px-4 py-1 rounded-full text-sm font-bold bg-slate-100 text-slate-700';
+      }
+
+      const accuracy = totalScoredQs > 0 ? Math.round((totalCorrectQs / totalScoredQs) * 100) : 0;
+      document.getElementById('res-accuracy').textContent = `${accuracy}% (${totalCorrectQs}/${totalScoredQs}問)`;
+
+      const elapsedSec = Math.max(1, Math.floor((state.endTimeTimestamp - state.startTimeTimestamp) / 1000));
+      const elMins = Math.floor(elapsedSec / 60);
+      const elSecs = elapsedSec % 60;
+      document.getElementById('res-candidate-name').textContent = state.candidateName;
+      document.getElementById('res-time-taken').textContent = `${elMins}分${String(elSecs).padStart(2, '0')}秒`;
+
+      const rikaLabel = state.electives.rika === 'bio' ? '生物' : (state.electives.rika === 'phys' ? '物理' : '未選択');
+      const shakaiLabel = state.electives.shakai === 'world' ? '世界史' : (state.electives.shakai === 'japan' ? '日本史' : '未選択');
+      document.getElementById('res-elective-summary').textContent = `選択分野：理科[${rikaLabel}] / 社会[${shakaiLabel}]`;
+
+      const barsContainer = document.getElementById('subject-bars-container');
+      barsContainer.innerHTML = SUBJECTS.map(s => {
+        const sc = subjectScores[s.id];
+        const pct = Math.round((sc / s.maxScore) * 100);
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs sm:text-sm font-bold">
+              <span class="text-slate-700">${s.name}</span>
+              <span class="font-mono text-blue-700">${sc} <span class="text-slate-400 font-normal">/ ${s.maxScore}点</span></span>
+            </div>
+            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+              <div class="h-full bg-blue-600 rounded-full transition-all duration-700" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      renderResultDetails();
+    }
+
+    function checkQuestionCorrect(q, userAns) {
+      if (!userAns || userAns.length !== q.correct.length) return false;
+      const sortedUser = [...userAns].sort();
+      const sortedCorr = [...q.correct].sort();
+      return sortedUser.every((val, idx) => val === sortedCorr[idx]);
+    }
+
+    function renderResultDetails() {
+      const subjFilter = document.getElementById('filter-subject').value;
+      const wrongOnly = document.getElementById('filter-wrong-only').checked;
+      const listContainer = document.getElementById('result-details-list');
+
+      let displayQs = [];
+      SUBJECTS.forEach(s => {
+        if (subjFilter !== 'all' && subjFilter !== s.id) return;
+        QUESTION_BANK.forEach(q => {
+          if (q.subject !== s.id) return;
+          if (q.electiveBranch) {
+            const chosen = s.id === 'rika' ? (state.electives.rika || 'bio') : (state.electives.shakai || 'world');
+            if (q.electiveBranch !== chosen) return;
+          }
+          displayQs.push(q);
+        });
+      });
+
+      let html = '';
+      let shownCount = 0;
+
+      displayQs.forEach(q => {
+        if (q.isElectiveSelector) return;
+        const userAns = state.answers[q.uid] || [];
+        const isCorrect = checkQuestionCorrect(q, userAns);
+        if (wrongOnly && isCorrect) return;
+
+        shownCount++;
+        const subjObj = SUBJECTS.find(s => s.id === q.subject);
+        const numStr = q.ansNums.map(n => `『${n}』`).join(' ');
+
+        const formatChoiceList = (keys) => {
+          if (!keys || keys.length === 0) return '<span class="text-slate-400">未解答</span>';
+          return keys.map(k => {
+            const opt = q.options.find(o => o.key === k);
+            return `<span class="font-bold">${k}</span>${opt ? `（${opt.label}）` : ''}`;
+          }).join(' ／ ');
+        };
+
+        html += `
+          <div class="p-4 sm:p-6 hover:bg-slate-50/70 transition space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                ${isCorrect
+                  ? `<span class="inline-flex items-center gap-1 bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-md"><i class="fa-solid fa-circle-check"></i> 正解 (+${q.points}点)</span>`
+                  : `<span class="inline-flex items-center gap-1 bg-red-100 text-red-800 text-xs font-bold px-2.5 py-1 rounded-md"><i class="fa-solid fa-circle-xmark"></i> 不正解 (0/${q.points}点)</span>`
+                }
+                <span class="text-xs font-bold bg-slate-200 text-slate-700 px-2 py-0.5 rounded">${subjObj.name}</span>
+                <span class="ans-badge text-xs">${numStr}</span>
+              </div>
+              <span class="text-xs text-slate-400">${q.sectionTitle}</span>
+            </div>
+
+            <div class="selectable-text text-sm sm:text-base font-bold text-slate-800">${q.questionText}</div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm bg-slate-50 p-3 rounded-lg border border-slate-200">
+              <div>
+                <span class="text-slate-500 block text-xs mb-0.5">あなたの解答</span>
+                <div class="${isCorrect ? 'text-emerald-700' : 'text-red-600'}">${formatChoiceList(userAns)}</div>
+              </div>
+              <div>
+                <span class="text-slate-500 block text-xs mb-0.5">正解</span>
+                <div class="text-blue-700">${formatChoiceList(q.correct)}</div>
+              </div>
+            </div>
+
+            <div class="text-xs sm:text-sm text-slate-600 bg-blue-50/60 border-l-4 border-blue-400 px-3.5 py-2.5 rounded-r">
+              <strong class="text-blue-900">解説：</strong>${q.explanation}
+            </div>
+          </div>
+        `;
+      });
+
+      if (shownCount === 0) {
+        html = `<div class="p-10 text-center text-slate-500 text-sm">該当する設問はありません。</div>`;
+      }
+
+      listContainer.innerHTML = html;
+    }
+
+    function resetExam() {
+      state.electives = { rika: null, shakai: null };
+      state.answers = {};
+      state.flags = {};
+      state.isSubmitted = false;
+      state.currentSubject = 'kokugo';
+      state.currentUid = 'q_1';
+      state.tutorial.step = 1;
+      state.tutorial.practiceAnswers = { p1: [], p2: [], p3: [] };
+      state.tutorial.practiceFlags = { p1: false, p2: false, p3: false };
+      document.getElementById('screen-result').classList.add('hidden');
+      document.getElementById('screen-tutorial').classList.add('hidden');
+      document.getElementById('screen-start').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 8. SIMPLE CALCULATOR FOR MATH
+    // =========================================================================
+    let calcExpr = '';
+    function toggleCalculator() {
+      document.getElementById('floating-calculator').classList.toggle('hidden');
+    }
+
+    function calcInput(val) {
+      const disp = document.getElementById('calc-display');
+      if (val === 'C') {
+        calcExpr = '';
+        disp.textContent = '0';
+        return;
+      }
+      if (val === 'BS') {
+        calcExpr = calcExpr.slice(0, -1);
+        disp.textContent = calcExpr || '0';
+        return;
+      }
+      if (val === '=') {
+        try {
+          if (!/^[0-9+\-*/.() ]+$/.test(calcExpr)) {
+            disp.textContent = 'Error';
+            calcExpr = '';
+            return;
+          }
+          const result = Function('"use strict";return (' + calcExpr + ')')();
+          const rounded = Math.round(result * 1000000) / 1000000;
+          calcExpr = String(rounded);
+          disp.textContent = calcExpr;
+        } catch (e) {
+          disp.textContent = 'Error';
+          calcExpr = '';
+        }
+        return;
+      }
+      calcExpr += val;
+      disp.textContent = calcExpr;
+    }
+
+    // =========================================================================
+    // 9. KEYBOARD SHORTCUTS
+    // =========================================================================
+    document.addEventListener('keydown', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT')) return;
+
+      const helpModal = document.getElementById('modal-help');
+      const isHelpOpen = helpModal && !helpModal.classList.contains('hidden');
+
+      if (e.key === 'Escape') {
+        if (isHelpOpen) { closeHelpModal(); return; }
+        closeSubmitModal();
+        closeStartRealExamModal();
+        return;
+      }
+
+      const isExamActive = !document.getElementById('screen-exam').classList.contains('hidden');
+      const isTutActive = !document.getElementById('screen-tutorial').classList.contains('hidden');
+
+      if ((e.key === 'h' || e.key === 'H' || e.key === '?') && (isExamActive || isTutActive)) {
+        e.preventDefault();
+        if (isHelpOpen) closeHelpModal();
+        else openHelpModal();
+        return;
+      }
+
+      if (!isExamActive || isHelpOpen || state.isSubmitted) return;
+      if (!document.getElementById('modal-submit').classList.contains('hidden')) return;
+      if (state.currentSubject === 'review') return;
+
+      const activeQs = getActiveQuestionsForSubject(state.currentSubject);
+      const qIndex = activeQs.findIndex(q => q.uid === state.currentUid);
+      const q = activeQs[qIndex];
+      if (!q) return;
+
+      if (['1', '2', '3', '4'].includes(e.key)) {
+        const idx = parseInt(e.key, 10) - 1;
+        if (q.options && q.options[idx]) {
+          e.preventDefault();
+          if (q.isElectiveSelector) selectElectiveBranch(q.subject, q.options[idx].key);
+          else handleOptionSelect(q.uid, q.options[idx].key);
+        }
+      } else if (e.key === 'ArrowLeft') {
+        if (qIndex > 0) { e.preventDefault(); jumpToQuestion(activeQs[qIndex - 1].uid); }
+      } else if (e.key === 'ArrowRight') {
+        if (qIndex < activeQs.length - 1) { e.preventDefault(); jumpToQuestion(activeQs[qIndex + 1].uid); }
+      } else if (e.key === 'f' || e.key === 'F') {
+        e.preventDefault();
+        toggleFlag(q.uid);
+      }
+    });
+  </script>
+</body>
+</html>

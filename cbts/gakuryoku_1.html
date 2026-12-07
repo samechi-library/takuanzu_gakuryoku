@@ -88,12 +88,12 @@
   <!-- ===================================================================== -->
   <div id="screen-start" class="flex-1 flex flex-col items-center justify-center p-4 sm:p-6">
     <div class="w-full max-w-3xl mb-3 flex items-center justify-between">
-      <a href="index.html"
+      <a href="../index.html"
         class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-600 hover:text-[#0f3a6d] bg-white hover:bg-blue-50 border border-slate-200 px-3.5 py-2 rounded-lg shadow-2xs transition">
         <i class="fa-solid fa-arrow-left"></i>
         <span>開催回選択（TOP画面）へ戻る</span>
       </a>
-      <span class="text-xs text-slate-400 font-mono">FILE: takuanzu_cbt.html</span>
+      <span class="text-xs text-slate-400 font-mono">FILE: cbts/gakuryoku_1.html</span>
     </div>
     <div class="w-full max-w-3xl bg-white rounded-xl shadow-lg border border-slate-200 overflow-hidden">
       <!-- Top Official Banner -->
@@ -367,7 +367,7 @@
         <button type="button" onclick="switchSubject('kokugo')" id="tab-kokugo"
           class="subj-tab px-3 sm:px-5 py-2.5 text-xs sm:text-sm font-bold border-b-4 border-white text-white whitespace-nowrap flex items-center gap-1.5 transition">
           <span>国語</span>
-          <span id="badge-tab-kokugo" class="text-[11px] bg-blue-900/80 px-1.5 py-0.5 rounded-full font-mono">0/20</span>
+          <span id="badge-tab-kokugo" class="text-[11px] bg-blue-900/80 px-1.5 py-0.5 rounded-full font-mono">0/15</span>
         </button>
         <button type="button" onclick="switchSubject('sugaku')" id="tab-sugaku"
           class="subj-tab px-3 sm:px-5 py-2.5 text-xs sm:text-sm font-bold border-b-4 border-transparent text-blue-200 hover:text-white whitespace-nowrap flex items-center gap-1.5 transition">
@@ -387,7 +387,7 @@
         <button type="button" onclick="switchSubject('eigo')" id="tab-eigo"
           class="subj-tab px-3 sm:px-5 py-2.5 text-xs sm:text-sm font-bold border-b-4 border-transparent text-blue-200 hover:text-white whitespace-nowrap flex items-center gap-1.5 transition">
           <span>英語</span>
-          <span id="badge-tab-eigo" class="text-[11px] bg-blue-900/50 px-1.5 py-0.5 rounded-full font-mono">0/15</span>
+          <span id="badge-tab-eigo" class="text-[11px] bg-blue-900/50 px-1.5 py-0.5 rounded-full font-mono">0/10</span>
         </button>
         <div class="ml-auto pl-2">
           <button type="button" onclick="switchSubject('review')" id="tab-review"
@@ -450,7 +450,7 @@
             <h1 class="text-xl sm:text-2xl font-bold mt-0.5">【第1回】たくあんず学力テスト 採点結果</h1>
           </div>
           <div class="flex flex-wrap items-center gap-2 self-start sm:self-center">
-            <a href="index.html"
+            <a href="../index.html"
               class="bg-blue-900/80 hover:bg-blue-800 border border-blue-400/40 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-lg transition flex items-center gap-2">
               <i class="fa-solid fa-house"></i>
               <span>回選択TOPへ</span>
@@ -697,6 +697,81 @@
   <!-- JAVASCRIPT APPLICATION LOGIC & QUESTION DATABASE                      -->
   <!-- ===================================================================== -->
   <script>
+    // =========================================================================
+    // 0. PORTAL ACCESS & PUBLICATION GUARD (準備中・URL直打ち遷移ブロック)
+    // =========================================================================
+    const EXAM_RELEASE_CONFIG = {
+      round: 1,
+      fileName: 'cbts/gakuryoku_1.html',
+      isPublished: true // false（準備中）に設定すると、直接URLを指定しても一切受験できずTOP画面へ自動リダイレクトします
+    };
+
+    (function enforcePortalAccessGuard() {
+      const isBlobPreview = window.location.protocol === 'blob:';
+      const params = new URLSearchParams(window.location.search);
+      const fromPortal = params.get('from') === 'portal';
+      let hasValidToken = false;
+      try {
+        const raw = sessionStorage.getItem('takuanzu_cbt_authorized');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.round === EXAM_RELEASE_CONFIG.round && parsed.status === 'available') {
+            hasValidToken = true;
+          }
+        }
+      } catch (e) {}
+
+      // 公開済み(isPublished: true)かつblobプレビュー環境の場合はプレビュー表示を許可
+      if (EXAM_RELEASE_CONFIG.isPublished && isBlobPreview) {
+        return;
+      }
+
+      // 準備中（isPublished: false）またはTOP画面を経由しない直リンクアクセスを遮断して自動リダイレクト
+      if (!EXAM_RELEASE_CONFIG.isPublished || (!fromPortal && !hasValidToken)) {
+        const reason = !EXAM_RELEASE_CONFIG.isPublished ? 'coming_soon' : 'direct_access';
+        const redirectUrl = `../index.html?blocked=${reason}&round=${EXAM_RELEASE_CONFIG.round}`;
+
+        if (!isBlobPreview) {
+          try {
+            window.location.replace(redirectUrl);
+          } catch (e) {}
+        }
+
+        // 画面描画を即座にブロックし、案内画面を表示
+        document.documentElement.style.visibility = 'hidden';
+        document.addEventListener('DOMContentLoaded', () => {
+          document.documentElement.style.visibility = 'visible';
+          document.body.innerHTML = `
+            <div class="min-h-screen flex items-center justify-center p-4 bg-slate-100">
+              <div class="max-w-md w-full bg-white rounded-xl shadow-lg border border-slate-200 overflow-hidden text-center">
+                <div class="bg-[#0f3a6d] text-white px-5 py-4 font-bold text-base flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-lock text-amber-300"></i>
+                  <span>${!EXAM_RELEASE_CONFIG.isPublished ? 'この試験回は現在【準備中】です' : 'TOP画面から受験回を選択してください'}</span>
+                </div>
+                <div class="p-6 space-y-4">
+                  <p class="text-sm text-slate-700 leading-relaxed">
+                    ${!EXAM_RELEASE_CONFIG.isPublished
+                      ? '選択された試験回は現在準備中のため受験画面へ遷移できません。TOP画面へ自動的に戻ります。'
+                      : 'URLの直接指定によるアクセスは制限されています。TOP画面（index.html）から公開中の試験回を選択してください。'}
+                  </p>
+                  <a href="${redirectUrl}"
+                    class="inline-flex items-center justify-center gap-2 w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm py-3 px-5 rounded-lg shadow transition">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>TOP画面（開催回一覧）へ戻る</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          `;
+          if (!isBlobPreview) {
+            setTimeout(() => {
+              try { window.location.href = redirectUrl; } catch (e) {}
+            }, 800);
+          }
+        });
+      }
+    })();
+
     // =========================================================================
     // 1. EXAM DATA DEFINITION (【第1回】たくあんず学力テスト Ver. 14.5.3)
     // =========================================================================
@@ -1501,7 +1576,7 @@
         uid: 'q_51', subject: 'shakai', electiveBranch: null, ansNums: [51], points: 1, type: 'single',
         sectionTitle: '【共通問題】問1（各1点）',
         instruction: '次の問題を解け。',
-        questionText: '(9) 2026年4月6日時点のアメリカの大統領の2代前の大統領は誰か。適当なものを選べ。',
+        questionText: '(9) 現在のアメリカの大統領の2代前の大統領は誰か。適当なものを選べ。',
         options: [
           { key: 'ア', label: 'ブッシュ(大統領)' },
           { key: 'イ', label: 'ケネディ(大統領)' },
@@ -2560,6 +2635,9 @@
         .replace(/"/g, '&quot;');
     }
 
+    // =========================================================================
+    // 4. EXAM ENGINE & TIMER
+    // =========================================================================
     function startExam() {
       captureCandidateName();
       state.remainingSeconds = state.selectedDurationMin * 60;
